@@ -144,7 +144,10 @@ def _allowed_document_ids(sources: list[dict]) -> set[str]:
 
 
 def _title_tokens(value: str) -> set[str]:
-    ignored = {"ozbekiston", "respublikasi", "qonun", "qonuni", "togrisidagi", "togrisida"}
+    # "qonunchilik" (legislation) is a generic word like "qonun", not part of a title:
+    # "Raqobat to'g'risidagi qonunchilik Raqobat to'g'risida qonuni" names the retrieved law.
+    ignored = {"ozbekiston", "respublikasi", "qonun", "qonuni", "togrisidagi", "togrisida",
+               "qonunchilik", "qonunchiligi"}
     simplified = normalize_text(value).replace("o'zbekiston", "ozbekiston").replace("to'g'risidagi", "togrisidagi").replace("to'g'risida", "togrisida")
     return {token for token in re.findall(r"[a-z0-9]+", simplified) if len(token) > 2 and token not in ignored}
 
@@ -255,6 +258,82 @@ def _unsupported_numbers(answer: str, evidence: str) -> list[str]:
                   if not _number_supported(number, normalized_evidence, latin_evidence))
 
 
+_SCALE_WORDS = {"yuz": 100, "ming": 1000}
+_WORD_VALUES = ({word: value for value, word in _UNITS_WORDS.items()}
+                | {word: value for value, word in _TENS_WORDS.items()} | _SCALE_WORDS)
+
+
+def _answer_number_words(latin_answer: str) -> list[int]:
+    """Figures the answer spells out ("ikki yuz ming" -> 200000).
+
+    Only runs that cannot be ordinary words count: a run with a tens word or "ming",
+    or "yuz" after a unit ("ikki yuz"). A lone "bir" (a, one), "uch" or "yuz" (face,
+    "yuz berdi" = occurred) is prose, not a figure.
+    """
+    values: list[int] = []
+    run: list[str] = []
+
+    def flush() -> None:
+        if run and (any(w in _TENS_WORDS.values() or w == "ming" for w in run)
+                    or (len(run) > 1 and "yuz" in run)):
+            total = current = 0
+            for word in run:
+                if word == "yuz":
+                    current = (current or 1) * 100
+                elif word == "ming":
+                    total += (current or 1) * 1000
+                    current = 0
+                else:
+                    current += _WORD_VALUES[word]
+            values.append(total + current)
+        run.clear()
+
+    for token in re.findall(r"[\w']+", latin_answer):
+        if token in _WORD_VALUES:
+            run.append(token)
+        else:
+            flush()
+    flush()
+    return values
+
+
+def _unsupported_number_words(answer: str, evidence: str) -> list[str]:
+    latin_answer = normalize_text(_map_cyrillic(answer)).replace("‘", "'").replace("’", "'")
+    normalized_evidence = _compact_digits(normalize_text(evidence))
+    latin_evidence = normalize_text(_map_cyrillic(evidence)).replace("‘", "'").replace("’", "'")
+    return sorted({str(value) for value in _answer_number_words(latin_answer)
+                   if not _number_supported(str(value), normalized_evidence, latin_evidence)},
+                  key=int)
+
+
+def _repeated_item(answer: str) -> str | None:
+    """A list item repeated three times, four list items each repeated, or a phrase
+    repeated three times in a row: a generation loop, not content. Statutes repeat
+    long phrases across sentences, so a comma-separated phrase only counts when the
+    repeats are consecutive."""
+    prose = CITATION_RE.sub("", answer)
+
+    def clean(item: str) -> str:
+        return re.sub(r"^(?:\d{1,2}[.)]|[-–•*])\s*", "", normalize_text(item)).strip(" .;:,")
+
+    counts: dict[str, int] = {}
+    for item in map(clean, re.split(r"\n|;", prose)):
+        if len(item) > 10:
+            counts[item] = counts.get(item, 0) + 1
+            if counts[item] >= 3:
+                return item
+    repeated = [item for item, count in counts.items() if count >= 2]
+    if len(repeated) >= 4:
+        return repeated[0]
+    previous, run = "", 0
+    for phrase in map(clean, re.split(r"[\n;]|,\s", prose)):
+        run = run + 1 if phrase == previous else 1
+        previous = phrase
+        if len(phrase) > 10 and run >= 3:
+            return phrase
+    return None
+
+
 def validate_legal_answer(answer: str, sources: list[dict],
                           additional_evidence: str = "") -> GroundingValidation:
     checked = normalize_generated_terminology(answer.strip())
@@ -321,6 +400,13 @@ def validate_legal_answer(answer: str, sources: list[dict],
     unsupported_numbers = _unsupported_numbers(checked, evidence_text)
     if unsupported_numbers:
         fail("number_unsupported", "Dalillarda yo‘q raqam: " + ", ".join(unsupported_numbers))
+    unsupported_words = _unsupported_number_words(checked, evidence_text)
+    if unsupported_words:
+        fail("number_unsupported", "Dalillarda yo‘q so‘z bilan yozilgan raqam: " + ", ".join(unsupported_words))
+
+    repeated = _repeated_item(checked)
+    if repeated:
+        fail("repetition", f"Javobda bir xil band takrorlangan: {repeated[:60]}")
 
     return GroundingValidation(
         valid=not violations,

@@ -114,3 +114,49 @@ def test_figure_must_appear_as_a_whole_number_in_evidence():
     for invented in ("Ulush 15 foiz [1].", "Jarima 150 baravar [1].", "Muddat 20 kun, ulush 81 foiz [1]."):
         result = validate_legal_answer(invented, [source])
         assert "number_unsupported" in result.codes, invented
+
+
+def test_generic_word_legislation_is_not_part_of_a_title():
+    """A greedy title capture that spans "qonunchilik" still names the retrieved law."""
+    from app.services.grounding import validate_legal_answer
+
+    answer = ("Raqobat to‘g‘risidagi qonunchilik Raqobat to‘g‘risida (O‘RQ-850) qonuni "
+              "va boshqa hujjatlardan iborat [1].")
+    ok = validate_legal_answer(answer, SOURCES)
+    assert "title_unsupported" not in ok.codes, ok.violations
+    invented = validate_legal_answer(
+        "Reklama to‘g‘risidagi qonunchilik Reklama to‘g‘risida qonuni buni tartibga soladi [1].", SOURCES)
+    assert "title_unsupported" in invented.codes
+
+
+def test_figure_written_in_words_in_the_answer_must_be_in_evidence():
+    """"ikki yuz ming" (200 000) is not "ikki yuz ellik ming" (250 000)."""
+    from app.services.grounding import validate_legal_answer
+
+    source = {
+        "citation_number": 1,
+        "document_name": "Raqobat to‘g‘risida (O‘RQ-850)",
+        "article_or_clause": "11-modda. Iqtisodiy konsentratsiya",
+        "full_excerpt": "Aktivlar qiymati bazaviy hisoblash miqdorining ikki yuz ellik ming baravaridan oshsa.",
+    }
+    ok = validate_legal_answer("Aktivlar ikki yuz ellik ming baravardan oshsa [1].", [source])
+    assert ok.valid, ok.violations
+    wrong = validate_legal_answer("Aktivlar ikki yuz ming baravardan oshsa [1].", [source])
+    assert "number_unsupported" in wrong.codes
+    plain = validate_legal_answer("Ikki tomon kelishsa, bitta ariza yetarli [1].", [source])
+    assert "number_unsupported" not in plain.codes, plain.violations
+
+
+def test_degenerate_repetition_routes_to_fallback():
+    from app.services.grounding import validate_legal_answer
+
+    looped = "Jarima, to‘lov miqdori, jarima miqdori, jarima miqdori, jarima miqdori [1]."
+    result = validate_legal_answer(looped, SOURCES)
+    assert "repetition" in result.codes and not result.repairable
+    items = "\n".join(f"{n}) Bozordagi ulush mezoni {n % 4} [1]." for n in range(8))
+    assert "repetition" in validate_legal_answer(items, SOURCES).codes
+    # Statutes repeat long phrases across sentences; that is not a loop.
+    phrase = "ustun mavqe deb e’tirof etish mezonlari"
+    prose = (f"Birinchidan, {phrase}, bozordagi ulush [1]. Ikkinchidan, {phrase}, ulush [1]. "
+             f"Uchinchidan, {phrase}, ulush [1].")
+    assert "repetition" not in validate_legal_answer(prose, SOURCES).codes
