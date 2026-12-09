@@ -1,0 +1,1359 @@
+[
+ {
+  "id": "t001",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Qanday korxona davlat ishtirokidagi korxona hisoblanadi?",
+  "key_facts": [
+   "xo‘jalik faoliyatini amalga oshiradigan, ustav fondidagi (ustav kapitalidagi) davlat ulushi miqdori 25 foizdan ortiq bo‘lgan yuridik shaxs",
+   "o‘ziga xo‘jalik faoliyatini amalga oshirish huquqi berilgan davlat muassasasi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t002",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Davlat ishtirokidagi korxonalarning affillangan shaxslari deganda kimlar tushuniladi?",
+  "key_facts": [
+   "ustav fondining (ustav kapitalining) 20 foizi va undan ortig‘i bevosita yoxud bilvosita davlat ishtirokidagi korxonalarga tegishli bo‘lgan yuridik shaxslar"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t003",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Insofsiz raqobat tushunchasining qonundagi ta’rifi qanday?",
+  "key_facts": [
+   "iqtisodiy faoliyatni amalga oshirishda afzalliklarga ega bo‘lishga qaratilgan",
+   "qonunchilikka, ish muomalasi odatlariga zid bo‘lgan",
+   "boshqa xo‘jalik yurituvchi subyektlarga (raqobatchilarga) zarar etkazadigan yoki zarar etkazishi mumkin bo‘lgan yoxud ularning ishchanlik obro‘siga putur etkazadigan yoki putur etkazishi mumkin bo‘lgan harakatlari"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t004",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Qonunga ko‘ra kim iste’molchi hisoblanadi? Tovarni endi sotib olmoqchi bo‘lgan shaxs ham kiradimi?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektdan tovarni oluvchi, tovarga buyurtma beruvchi",
+   "tovarni olish yoki unga buyurtma berish niyatida bo‘lgan",
+   "jismoniy yoki yuridik shaxs"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t005",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Moliya bozori tushunchasi qonunda qanday belgilangan?",
+  "key_facts": [
+   "banklar, kredit, sug‘urta va boshqa moliya tashkilotlari tomonidan ko‘rsatiladigan moliyaviy xizmatning",
+   "qimmatli qog‘ozlar bozori professional ishtirokchilari xizmatlarining",
+   "O‘zbekiston Respublikasi hududidagi yoki uning bir qismidagi muomalasi doirasi",
+   "O‘zbekiston Respublikasining ma’muriy-hududiy tuzilishiga mos kelmasligi mumkin"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t006",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Kamsituvchi shart-sharoitlar deganda nima tushuniladi?",
+  "key_facts": [
+   "tovar yoki moliya bozoriga kirish, tovarni ishlab chiqarish, iste’mol qilish, olish, realizatsiya qilish yoki o‘zgacha tarzda boshqa shaxsga o‘tkazish shart-sharoitlari",
+   "boshqa teng shart-sharoitlarda bitta yoki bir nechta xo‘jalik yurituvchi subyektni o‘zga xo‘jalik yurituvchi subyektga (raqobatchiga) nisbatan teng bo‘lmagan holatga solib qo‘yadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t007",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Qonunda raqamli platforma nima deb ta’riflangan?",
+  "key_facts": [
+   "raqamli mahsulotlardan Internet jahon axborot tarmog‘i orqali haq evaziga yoki bepul foydalanilishini ta’minlovchi axborot tizimi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t008",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Tabiiy monopoliya deb bozorning qanday holatiga aytiladi?",
+  "key_facts": [
+   "tovar bozorining holati",
+   "texnologik o‘ziga xos xususiyatlar tufayli",
+   "talabni qanoatlantirishning raqobatli sharoitlarini yaratish mumkin emas yoki iqtisodiy jihatdan maqsadga muvofiq bo‘lmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t009",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Yakka tartibdagi tadbirkor ham xo‘jalik yurituvchi subyekt hisoblanadimi? Bu tushuncha kimlarni qamrab oladi?",
+  "key_facts": [
+   "tovarlarni ishlab chiqarish, olish va realizatsiya qilish bo‘yicha faoliyat bilan shug‘ullanuvchi yuridik shaxs",
+   "shu jumladan davlat ishtirokidagi korxona va xo‘jalik faoliyati bilan shug‘ullanuvchi muassasa",
+   "yuridik shaxs tashkil etmasdan tadbirkorlik faoliyatini amalga oshiruvchi jismoniy shaxs"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t010",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Qonun ma’nosida ishlar va xizmatlar ham tovar hisoblanadimi?",
+  "key_facts": [
+   "faoliyatning olish va realizatsiya qilish uchun mo‘ljallangan mahsuli",
+   "shu jumladan ishlar va xizmatlar"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t011",
+  "type": "definition",
+  "articles": [
+   10
+  ],
+  "question": "Shaxslar guruhini aniqlashda jismoniy shaxsning yaqin qarindoshlariga kimlar kiradi?",
+  "key_facts": [
+   "eri (xotini), ota-onasi (farzandlikka oluvchilari), bolalari (farzandlikka olingan bolalari)",
+   "tug‘ishgan va o‘gay aka-ukalari hamda opa-singillari"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t012",
+  "type": "definition",
+  "articles": [
+   23
+  ],
+  "question": "Davlat yordami qanday shakllarda berilishi mumkin?",
+  "key_facts": [
+   "soliq va bojxona imtiyozlari, subsidiyalar, grantlar, davlat kafolatlari, imtiyozli kreditlar",
+   "eksklyuziv huquqlar, davlat mulkini imtiyozli narxlarda sotish va ijaraga berish",
+   "er resurslaridan va erosti boyliklaridan foydalanish huquqlarini imtiyozli shartlar asosida berish",
+   "boshqa preferentsiyalar va afzalliklar"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t013",
+  "type": "definition",
+  "articles": [
+   19
+  ],
+  "question": "Raqobatga qarshi kelishuv tushunchasiga og‘zaki kelishuv ham kiradimi?",
+  "key_facts": [
+   "ikki va undan ortiq tarafning",
+   "raqobatni cheklashga yoki iste’molchilarning huquqlari va qonuniy manfaatlariga zarar etkazilishiga olib keladigan yoxud olib kelishi mumkin bo‘lgan",
+   "bitta yoki bir nechta hujjatda aks ettirilgan yozma shakldagi shartlashuvi, shuningdek og‘zaki shakldagi shartlashuvi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t014",
+  "type": "definition",
+  "articles": [
+   39
+  ],
+  "question": "Vakolatli organ ko‘rsatmasini ijro etmaganlik deganda aynan nimalar tushuniladi?",
+  "key_facts": [
+   "ko‘rsatmani ijro etishdan bo‘yin tovlash",
+   "ko‘rsatmani qisman ijro etish",
+   "o‘z vaqtida ijro etmaslik"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t015",
+  "type": "definition",
+  "articles": [
+   29
+  ],
+  "question": "Savdolarda o‘zaro manfaatdorlik deb qanday holatlar e’tirof etiladi?",
+  "key_facts": [
+   "o‘zaro affillanmagan yoki boshqacha tarzda o‘zaro bog‘liq bo‘lmagan ishtirokchilarining takliflari ayni bir qonuniy vakil tomonidan berilganda",
+   "bir-biridan bevosita yoki bilvosita subsidiya va boshqa moliyaviy yordam olish to‘g‘risidagi kelishuvi mavjud bo‘lganda yoxud shunday yordam olinganda",
+   "ishtirokchilarining ta’sischilari, buyurtmachining vakili, tashkilotchi, operator yoki komissiya a’zosi o‘rtasida yaqin qarindoshlik aloqalari mavjud bo‘lganda",
+   "uchinchi taraf orqali qarorlar qabul qilinishiga ta’sir o‘tkazish imkoniyati mavjud bo‘lganda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t016",
+  "type": "definition",
+  "articles": [
+   29
+  ],
+  "question": "Elektron savdolarda taqiqlangan narx algoritmi nima?",
+  "key_facts": [
+   "tovarlar narxini oldindan belgilangan parametrlarga asosan monitoring qilish, hisob-kitob qilish, belgilash va nazorat qilish imkoniyatini beruvchi dasturiy ta’minot",
+   "elektron tarzda o‘tkaziladigan savdolarda narxlarning sun’iy ravishda shakllantirilishiga olib keladigan"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t017",
+  "type": "definition",
+  "articles": [
+   21
+  ],
+  "question": "Insofsiz raqobat shakli sifatida iste’molchilarni chalg‘itish qaysi jihatlarga taalluqli bo‘lishi mumkin?",
+  "key_facts": [
+   "tovarning xususiyati, ishlab chiqarilish usuli va joyi, iste’mol xossalari, narxi va sifati",
+   "ishlab chiqaruvchining (bajaruvchining) kafolat majburiyatlari xususida iste’molchilarni chalg‘itish"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t018",
+  "type": "definition",
+  "articles": [
+   4
+  ],
+  "question": "Qonunda raqobat tushunchasi qanday ta’riflangan?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektlarning (raqobatchilarning) musobaqalashuvi",
+   "ularning mustaqil harakatlari ulardan har birining tovar yoki moliya bozoridagi tovar muomalasining umumiy shart-sharoitlariga bir tomonlama tartibda ta’sir ko‘rsatish imkoniyatini istisno etadi yoki cheklaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t019",
+  "type": "definition",
+  "articles": [
+   27
+  ],
+  "question": "Iqtisodiy konsentratsiya bo‘yicha arizada ma’lumoti beriladigan asosiy benefitsiar mulkdorlar kimlar?",
+  "key_facts": [
+   "aksiyalarining (ulushlarining) 25 foizdan ko‘prog‘iga bevosita yoki bilvosita egalik qilish orqali haqiqatda nazorat qiladigan jismoniy shaxslar"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t020",
+  "type": "definition",
+  "articles": [
+   9
+  ],
+  "question": "Monopoliyaga qarshi komplaensning asosiy vazifalari nimalardan iborat?",
+  "key_facts": [
+   "faoliyatining raqobat to‘g‘risidagi qonunchilik talablariga muvofiqligini ta’minlash hamda monitoring qilish",
+   "raqobat to‘g‘risidagi qonunchilik talablarining buzilishi xatarlarini boshqarish",
+   "raqobat to‘g‘risidagi qonunchilik talablarining buzilishlarini aniqlash va ularning oldini olish",
+   "insofli raqobatni shakllantirish va tartibga solish"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t021",
+  "type": "specific",
+  "articles": [
+   13
+  ],
+  "question": "Korxonaning ustun mavqei e’tirof etilgach, vakolatli organ unga necha kun ichida xabarnoma yuborishi kerak?",
+  "key_facts": [
+   "ustun mavqei e’tirof etilgan kundan e’tiboran uch kunlik [3 kun] muddatda vakolatli davlat organi bu haqda ularga xabarnoma yuboradi",
+   "narxlar davlat tomonidan tartibga solingan taqdirda narxni tartibga soluvchi organga ham xabar beradi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t022",
+  "type": "specific",
+  "articles": [
+   16
+  ],
+  "question": "Tabiiy monopoliya subyekti taqdim etgan tarif loyihasi qancha muddatda va qaysi organ tomonidan ko‘rib chiqiladi?",
+  "key_facts": [
+   "bir oylik [1 oy] muddatda ko‘rib chiqiladi",
+   "O‘zbekiston Respublikasi Vazirlar Mahkamasi vakolat bergan organ tomonidan"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t023",
+  "type": "specific",
+  "articles": [
+   16
+  ],
+  "question": "Raqobat qo‘mitasi tabiiy monopoliyalarning tariflarini tartibga solishda ishtirok etadimi?",
+  "key_facts": [
+   "Vakolatli davlat organi tabiiy monopoliya subyektlari tovarlarining narxlarini (tariflarini) tartibga solishda ishtirok etmaydi",
+   "tartibga solish O‘zbekiston Respublikasi Vazirlar Mahkamasi vakolat bergan organ tomonidan amalga oshiriladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t024",
+  "type": "specific",
+  "articles": [
+   16
+  ],
+  "question": "Tarif bo‘yicha qaror chiqqach, tabiiy monopoliya subyekti uni qachongacha va qayerda e’lon qilishi kerak?",
+  "key_facts": [
+   "mazkur qaror kuchga kirguniga qadar o‘n besh [15] kundan kechiktirmay",
+   "ommaviy axborot vositalarida hamda o‘z rasmiy veb-saytlarida e’lon qilinadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t025",
+  "type": "specific",
+  "articles": [
+   11
+  ],
+  "question": "Tovar-xomashyo birjasidagi savdo natijasida shakllangan narx monopol yuqori narx deb topilishi mumkinmi?",
+  "key_facts": [
+   "tovar-xomashyo birja savdolari yakunlariga ko‘ra shakllangan taqdirda, u monopol yuqori narx deb e’tirof etilmaydi",
+   "bundan ustun mavqega ega bo‘lgan xo‘jalik yurituvchi subyektlar ishtirokidagi hiyla-nayranglardan iborat harakatlar natijasida shakllangan narx mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t026",
+  "type": "specific",
+  "articles": [
+   12
+  ],
+  "question": "Ustun mavqedagi korxona eksportga tovarni tannarxdan past narxda sotsa, bu monopol past narx sifatida baholanadimi?",
+  "key_facts": [
+   "Mazkur moddaning talablari eksport narxlariga nisbatan tatbiq etilmaydi",
+   "monopol past narx: tannarxidan past darajada va mazkur tovarni sotishdan zarar keltiradigan darajada belgilanadigan narx"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t027",
+  "type": "specific",
+  "articles": [
+   7
+  ],
+  "question": "Raqobat qo‘mitasi faoliyatida kimga hisobdor?",
+  "key_facts": [
+   "bevosita O‘zbekiston Respublikasi Prezidentiga va O‘zbekiston Respublikasi Oliy Majlisining Senatiga hisobdor",
+   "o‘z faoliyatini davlat organlari, boshqa tashkilotlar va mansabdor shaxslardan mustaqil ravishda amalga oshiradi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t028",
+  "type": "specific",
+  "articles": [
+   8
+  ],
+  "question": "Prezident farmoni yoki Vazirlar Mahkamasi qarori raqobat qonunchiligiga zid bo‘lsa, vakolatli organ nima qiladi? Mahalliy hokimiyat hujjatlari bo‘yicha-chi?",
+  "key_facts": [
+   "O‘zbekiston Respublikasi Prezidenti Administratsiyasiga hamda O‘zbekiston Respublikasi Vazirlar Mahkamasiga belgilangan tartibda takliflar kiritadi",
+   "mahalliy davlat hokimiyati organlariga buzilishlarni belgilangan muddatlarda bartaraf etish to‘g‘risida taqdimnoma kiritadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t029",
+  "type": "specific",
+  "articles": [
+   17
+  ],
+  "question": "Tabiiy monopoliya subyekti tarifni faqat ayrim iste’molchilar uchun pasaytira oladimi?",
+  "key_facts": [
+   "narxlarini (tariflarini) vakolatli davlat organini xabardor qilgan holda barcha iste’molchilar uchun bir vaqtda pasaytirish",
+   "faqat ayrim iste’molchilar uchun pasaytirish huquqi nazarda tutilmagan"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t030",
+  "type": "specific",
+  "articles": [
+   18
+  ],
+  "question": "Chiqindi olib chiqish xizmatini ko‘rsatuvchi ustun mavqedagi korxona shartnomaga iste’molchilar qarzdorligining oldini olish shartlarini kiritsa, bu shartnoma predmetiga taalluqli bo‘lmagan shartni majburlash sifatida taqiqlanadimi?",
+  "key_facts": [
+   "shartnoma predmetiga taalluqli bo‘lmagan shartlarni majburan qabul qildirish taqiqlanadi",
+   "bundan qonun hujjatlariga muvofiq qattiq maishiy chiqindilarni to‘plash va olib chiqish xizmatlari uchun iste’molchilar qarzdorligining oldini olishga qaratilgan qoidalar mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t031",
+  "type": "specific",
+  "articles": [
+   19
+  ],
+  "question": "Raqobatga qarshi kelishuv qanday maqsadlarga qaratilgan bo‘lsa, 19-moddadagi taqiqlar unga tatbiq etilmaydi?",
+  "key_facts": [
+   "ishlab chiqarishni takomillashtirishga, texnika taraqqiyotini yuksaltirishga, innovatsiyalarni joriy etishni rag‘batlantirishga",
+   "ishlab chiqarish va tovarlarni realizatsiya qilish hajmlarini ko‘paytirishga yoki iqtisodiy o‘sishni rag‘batlantirishga",
+   "tovarlarning jahon tovar yoki moliya bozoridagi raqobatbardoshliligini oshirishga"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t032",
+  "type": "specific",
+  "articles": [
+   20
+  ],
+  "question": "Kartel ishtirokchilaridan biri vakolatli organga ikkinchi bo‘lib ixtiyoriy ariza bersa, u ham javobgarlikdan ozod qilinadimi?",
+  "key_facts": [
+   "vakolatli davlat organiga birinchi bo‘lib ixtiyoriy ravishda ariza bilan murojaat qilgan",
+   "tegishincha ma’muriy va moliyaviy javobgarlikdan ozod qilinadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t033",
+  "type": "specific",
+  "articles": [
+   22
+  ],
+  "question": "Vazirlik qanday alohida hollarda raqobatni cheklovchi hujjat qabul qilishi mumkin?",
+  "key_facts": [
+   "tabiiy ofatlar, halokatlarning oqibatlarini tugatish va epidemiyalarning oldini olish maqsadida",
+   "favqulodda vaziyatlar davrida",
+   "banklarni sanatsiya qilish tartib-taomillarini amalga oshirishda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t034",
+  "type": "specific",
+  "articles": [
+   23
+  ],
+  "question": "Ayrim korxonalarga yakka tartibda davlat yordami berish taqiqi qaysi hollarga nisbatan qo‘llanilmaydi?",
+  "key_facts": [
+   "Ayrim xo‘jalik yurituvchi subyektlarga sog‘lom raqobat muhitiga salbiy ta’sir ko‘rsatadigan tarzda yakka tartibda davlat yordami berilishiga yo‘l qo‘yilmaydi",
+   "O‘zbekiston Respublikasi Prezidentining qarorlarida nazarda tutilgan hollarga nisbatan tatbiq etilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t035",
+  "type": "specific",
+  "articles": [
+   24
+  ],
+  "question": "Nechta xususiy tadbirkor faoliyat yuritayotgan sohada davlat ishtirokidagi korxona tashkil etishga yo‘l qo‘yilmaydi?",
+  "key_facts": [
+   "besh [5] va undan ortiq xususiy tadbirkorlik subyekti tovar yoki moliya bozorida faoliyat yuritib kelayotgan, raqobat rivojlangan sohalarda",
+   "davlat ishtirokidagi korxonani va uning affillangan shaxslarini tashkil etishga yo‘l qo‘yilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t036",
+  "type": "specific",
+  "articles": [
+   25
+  ],
+  "question": "Davlat ishtirokidagi korxona tashkil etishga rozilik so‘rab berilgan ariza bo‘yicha vakolatli organ qancha muddatda qaror qabul qiladi?",
+  "key_facts": [
+   "ariza kelib tushgan kundan e’tiboran ikki oy [2 oy] muddatda qaror qabul qiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t037",
+  "type": "specific",
+  "articles": [
+   26
+  ],
+  "question": "Aksiyadorlik jamiyatida va MChJda qancha ulush olinganda bitim iqtisodiy konsentratsiya nazoratiga tushadi?",
+  "key_facts": [
+   "aksiyadorlik jamiyati ovoz beruvchi aksiyalarining 25 foizidan ortig‘ini tasarruf etish huquqini olganda",
+   "mas’uliyati cheklangan jamiyatning ustav fondidagi (ustav kapitalidagi) ulushlarning uchdan bir [1/3] qismidan ortig‘ini tasarruf etish huquqini olganda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t038",
+  "type": "specific",
+  "articles": [
+   27
+  ],
+  "question": "Iqtisodiy konsentratsiyaga rozilik arizasiga qaysi davr uchun hisobotlar va faoliyat ma’lumotlari ilova qilinadi?",
+  "key_facts": [
+   "o‘tgan ikki [2] kalendar yilga doir moliyaviy va statistika hisobotlarini",
+   "ariza berilgan kundan avvalgi ikki [2] yil davomidagi faoliyati turlari, ishlab chiqarilgan va realizatsiya qilingan tovar turlarining nomlari hamda ularning hajmlari to‘g‘risidagi ma’lumotlarni",
+   "agar faoliyat ikki yildan kam muddatni tashkil etsa, faoliyat amalga oshirilgan muddat davomidagi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t039",
+  "type": "specific",
+  "articles": [
+   28
+  ],
+  "question": "Ustun mavqedagi korxonani majburiy bo‘lish to‘g‘risida vakolatli organning o‘zi qaror qabul qila oladimi?",
+  "key_facts": [
+   "ilgari qo‘llanilgan choralar samarasiz bo‘lgan taqdirda",
+   "vakolatli davlat organi xo‘jalik yurituvchi subyektni majburiy tarzda bo‘lish yoki ajratib chiqarish haqidagi da’vo bilan sudga murojaat qiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t040",
+  "type": "specific",
+  "articles": [
+   32
+  ],
+  "question": "Korxona vakolatli organ so‘ragan hujjatlarni tayyorlab berish uchun haq talab qila oladimi?",
+  "key_facts": [
+   "talab qilib olingan hujjat, axborot va ma’lumotlar vakolatli davlat organiga bepul taqdim etiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t041",
+  "type": "specific",
+  "articles": [
+   39
+  ],
+  "question": "Ko‘rsatmani ijro etish muddatini eng ko‘pi bilan qanchaga uzaytirish mumkin?",
+  "key_facts": [
+   "ko‘rsatmani ijro etish muddatini ko‘pi bilan uch oyga [3 oy] uzaytirishga haqli",
+   "iltimosnomada ko‘rsatilgan holat uzrli deb topilgan taqdirda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t042",
+  "type": "specific",
+  "articles": [
+   40
+  ],
+  "question": "Epidemiyaning oldini olish bilan bog‘liq ko‘rsatma ustidan sudga shikoyat qilinsa, uning ijrosi to‘xtatiladimi?",
+  "key_facts": [
+   "shikoyat qilinishi ularning ijro etilishini to‘xtatib turadi",
+   "bundan favqulodda vaziyatlarning, epidemiyalarning hamda aholi hayoti va sog‘lig‘i uchun boshqa haqiqiy xavf-xatarning oldini olish bilan bog‘liq bo‘lgan qarorlar (ko‘rsatmalar) mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t043",
+  "type": "specific",
+  "articles": [
+   42
+  ],
+  "question": "Raqobatga qarshi kelishuvda qatnashgan yuridik shaxslar birlashmasiga (assotsiatsiyaga) jarima qanday hisoblanadi?",
+  "key_facts": [
+   "yuridik shaxslarning birlashmalariga — kelib tushgan a’zolik badallari summasining 5 foizi miqdorida",
+   "raqobat to‘g‘risidagi qonunchilik buzilgan davrda, biroq oxirgi uch [3] yildan ortiq bo‘lmagan davrda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t044",
+  "type": "specific",
+  "articles": [
+   42
+  ],
+  "question": "Raqobat qonunchiligini buzganlik uchun jarima har doim faqat sud orqali qo‘llaniladimi?",
+  "key_facts": [
+   "jarima tarzidagi moliyaviy sanksiyalar sud tartibida qo‘llaniladi",
+   "bundan huquqbuzar sodir etilgan huquqbuzarlikdagi aybini tan olgan va jarimani ixtiyoriy ravishda to‘lagan hollar mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t045",
+  "type": "specific",
+  "articles": [
+   38
+  ],
+  "question": "Vakolatli organ ko‘rayotgan ish bo‘yicha sud allaqachon qaror qabul qilgan bo‘lsa, organ nima qiladi?",
+  "key_facts": [
+   "sud tomonidan qaror qabul qilingan taqdirda, raqobat to‘g‘risidagi qonunchilik buzilganligi haqidagi ishni yuritishni tugatadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t046",
+  "type": "specific",
+  "articles": [
+   35
+  ],
+  "question": "Mansabdor shaxslarning raqobat sohasidagi ma’muriy huquqbuzarliklari to‘g‘risidagi ishlarni kim ko‘rib chiqadi?",
+  "key_facts": [
+   "tegishli sudlarda",
+   "O‘zbekiston Respublikasining Ma’muriy javobgarlik to‘g‘risidagi kodeksiga muvofiq ko‘rib chiqiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t047",
+  "type": "specific",
+  "articles": [
+   36
+  ],
+  "question": "Ishda ishtirok etuvchi shaxslar qaysi paytdan boshlab dalil taqdim etish va iltimosnoma kiritish huquqiga ega bo‘ladi?",
+  "key_facts": [
+   "ish qo‘zg‘atish to‘g‘risida ajrim chiqarilgan kundan e’tiboran",
+   "og‘zaki va yozma tushuntirishlar berishga, dalillar taqdim etishga, iltimosnomalar kiritishga"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t048",
+  "type": "specific",
+  "articles": [
+   37
+  ],
+  "question": "Ishni ko‘rib chiqish keyinga qoldirilsa, bu qanday hujjat bilan rasmiylashtiriladi va u kimga yuboriladi?",
+  "key_facts": [
+   "ishni ko‘rib chiqishni keyinga qoldirish, to‘xtatib turish va tiklash to‘g‘risida tegishli ajrim chiqaradi",
+   "mazkur ajrimning ko‘chirma nusxasi ishda ishtirok etuvchi shaxslarga yuboriladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t049",
+  "type": "specific",
+  "articles": [
+   45
+  ],
+  "question": "Yangi qonun kuchga kirgach, 2012 yilda qabul qilingan eski «Raqobat to‘g‘risida»gi qonun amal qilishda davom etadimi?",
+  "key_facts": [
+   "2012 yil 6 yanvarda qabul qilingan «Raqobat to‘g‘risida»gi O‘RQ-319-sonli Qonuni",
+   "o‘z kuchini yo‘qotgan deb topilsin"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t050",
+  "type": "specific",
+  "articles": [
+   48
+  ],
+  "question": "Qonunni amalga oshirish bo‘yicha Vazirlar Mahkamasiga qanday topshiriqlar berilgan?",
+  "key_facts": [
+   "hukumat qarorlarini ushbu Qonunga muvofiqlashtirsin",
+   "respublika ijro etuvchi hokimiyat organlari ushbu Qonunga zid bo‘lgan o‘z normativ-huquqiy hujjatlarini qayta ko‘rib chiqishlari va bekor qilishlarini ta’minlasin"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t051",
+  "type": "scenario",
+  "articles": [
+   13
+  ],
+  "question": "Korxonaning bozordagi ulushi 45 foiz, lekin o‘tgan kalendar yildagi tushumi bazaviy hisoblash miqdorining 20 ming baravariga teng. U tabiiy monopoliya subyekti emas, narxlari davlat tomonidan tartibga solinmaydi. Uni ustun mavqega ega deb e’tirof etish mumkinmi?",
+  "key_facts": [
+   "bozordagi ulushi 40 foizni va undan ortiqni tashkil etsa ustun mavqe deb e’tirof etiladi",
+   "oxirgi kalendar yilda tovarlarni realizatsiya qilishdan olingan tushumi bazaviy hisoblash miqdorining o‘ttiz ming [30 000] baravaridan kamroqni tashkil etuvchi xo‘jalik yurituvchi subyektning holati ustun mavqe deb e’tirof etilmaydi",
+   "bundan tabiiy monopoliya subyektlari, mahsulotlarining narxlari davlat tomonidan tartibga solinadigan xo‘jalik yurituvchi subyektlar mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t052",
+  "type": "scenario",
+  "articles": [
+   26
+  ],
+  "question": "Xaridor kompaniya aktivlarining balans qiymati bazaviy hisoblash miqdorining 300 ming baravariga teng. U boshqa aksiyadorlik jamiyatining ovoz beruvchi aksiyalaridan 30 foizini sotib olmoqchi. Bu bitim iqtisodiy konsentratsiya ustidan davlat nazoratiga tushadimi?",
+  "key_facts": [
+   "aksiyadorlik jamiyati ovoz beruvchi aksiyalarining 25 foizidan ortig‘ini tasarruf etish huquqini olganda",
+   "bitimlarda ishtirok etayotgan xo‘jalik yurituvchi subyektlardan biri aktivlarining balans qiymati yoki oxirgi kalendar yilda tovarlarni realizatsiya qilishdan olingan tushumi bazaviy hisoblash miqdorining ikki yuz ellik ming [250 000] baravari miqdoridan ortiq bo‘lsa"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t053",
+  "type": "scenario",
+  "articles": [
+   26
+  ],
+  "question": "Ikki MChJ qo‘shilmoqchi: birining o‘tgan yilgi tushumi bazaviy hisoblash miqdorining 150 ming baravari, ikkinchisiniki 120 ming baravari, ikkalasining aktivlari tushumidan kam. Ular vakolatli organdan oldindan rozilik olishlari shartmi?",
+  "key_facts": [
+   "ishtirok etayotgan xo‘jalik yurituvchi subyektlardan biri aktivlarining balans qiymati yoki oxirgi kalendar yilda tovarlarni realizatsiya qilishdan olingan tushumi bazaviy hisoblash miqdorining ikki yuz ellik ming [250 000] baravari miqdoridan ortiq",
+   "yoxud ularning aktivlarining jami balans qiymati yoki oxirgi kalendar yilda tovarlarni realizatsiya qilishdan olingan jami tushumi bazaviy hisoblash miqdorining besh yuz ming [500 000] baravari miqdoridan ortiq bo‘lsa, iqtisodiy konsentratsiya ustidan davlat nazorati amalga oshiriladi",
+   "150 ming va 120 ming (jami 270 ming) baravar chegaralardan oshmaydi, shuning uchun nazorat talab etilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t054",
+  "type": "scenario",
+  "articles": [
+   26
+  ],
+  "question": "Kompaniya MChJ ustav kapitalidagi 30 foiz ulushni sotib olmoqchi, tomonlarning tushumi moliyaviy chegaralardan yuqori. Ushbu ulushni olish uchun iqtisodiy konsentratsiyaga oldindan rozilik kerakmi?",
+  "key_facts": [
+   "mas’uliyati cheklangan jamiyatning ustav fondidagi (ustav kapitalidagi) ulushlarning uchdan bir [1/3] qismidan ortig‘ini tasarruf etish huquqini olganda",
+   "30 foiz ulush uchdan bir qismdan oshmaydi, shuning uchun bu asos bo‘yicha rozilik talab etilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t055",
+  "type": "scenario",
+  "articles": [
+   26
+  ],
+  "question": "Jismoniy shaxs korxona ustav kapitalining 40 foizini sotib olmoqchi. Hozir u boshqa birorta korxonada 25 foizdan ortiq ulushga ega emas. Iqtisodiy konsentratsiyaga rozilik olishi shartmi?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektning ustav fondidagi (ustav kapitalidagi) aksiyalarni (ulushlarni) jismoniy shaxs tomonidan olishga doir bitimlarga tatbiq etilmaydi",
+   "agar ariza bilan murojaat etilgan paytda bunday jismoniy shaxs biron-bir xo‘jalik yurituvchi subyektning ustav fondidagi (ustav kapitalidagi) aksiyalarning (ulushlarning) 25 foizidan ko‘prog‘ini tasarruf etmagan bo‘lsa"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t056",
+  "type": "scenario",
+  "articles": [
+   18
+  ],
+  "question": "Ustun mavqedagi ishlab chiqaruvchi distribyutorlar bilan shartnomani faqat ular raqobatchilardan tovar sotib olmaslik sharti bilan tuzmoqda. Bu qonuniymi?",
+  "key_facts": [
+   "shartnoma tuzishga faqat kontragentning tovarni o‘zga xo‘jalik yurituvchi subyektlardan olishdan o‘zini tiyishi sharti bilan rozilik berish",
+   "ustun mavqeni suiiste’mol qilish deb e’tirof etiladi hamda taqiqlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t057",
+  "type": "scenario",
+  "articles": [
+   18
+  ],
+  "question": "Ustun mavqega ega bank mijozlardan bepul ko‘rsatilishi kerak bo‘lgan xizmat uchun haq undirmoqda. Bu qanday baholanadi?",
+  "key_facts": [
+   "ko‘rsatilmagan xizmatlar yoki bepul ko‘rsatilishi kerak bo‘lgan xizmatlar uchun haq olish",
+   "ustun mavqeni suiiste’mol qilish deb e’tirof etiladi hamda taqiqlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t058",
+  "type": "scenario",
+  "articles": [
+   19,
+   42
+  ],
+  "question": "Uchta nonvoyxonaning narxlarini ularga aloqador bo‘lmagan konsalting kompaniyasi muvofiqlashtirib, bir xil narx belgilatmoqda. Bu taqiqlanganmi va nonvoyxonalarga qanday jarima qo‘llanilishi mumkin?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektlarga aloqador bo‘lmagan yuridik va jismoniy shaxslar tomonidan tashqi muvofiqlashtirish taqiqlanadi",
+   "har bir xo‘jalik yurituvchi subyektning tovarni realizatsiya qilishdan olingan tushumi summasining 5 foizi miqdorida",
+   "raqobat to‘g‘risidagi qonunchilik buzilgan davrda, biroq oxirgi uch [3] yildan ortiq bo‘lmagan davrda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t059",
+  "type": "scenario",
+  "articles": [
+   19
+  ],
+  "question": "Ikki raqobatchi distribyutor viloyatlarni bo‘lib olishga kelishdi: biri faqat Samarqandda, ikkinchisi faqat Buxoroda sotadi. Bunday kelishuvning huquqiy oqibati qanday?",
+  "key_facts": [
+   "tovar yoki moliya bozorini hududiy printsip bo‘yicha bo‘lib olish",
+   "taqiqlanadi hamda o‘z-o‘zidan haqiqiy emas deb topiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t060",
+  "type": "scenario",
+  "articles": [
+   21
+  ],
+  "question": "Kompaniya reklamada o‘z mahsulotini raqobatchinikidan «eng yaxshi» deb ko‘rsatmoqda, lekin hech qanday xolis tasdiq yoki taqqoslash parametrini keltirmagan. Bu insofsiz raqobat hisoblanadimi?",
+  "key_facts": [
+   "noto‘g‘ri taqqoslash",
+   "tovarning ustunligi haqida tasavvur hosil qiluvchi so‘zlardan yoki ramzlardan tovarning xolisona tasdiqqa ega bo‘lgan tavsifini yoki taqqoslash parametrlarini ko‘rsatmagan holda foydalanib taqqoslash"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t061",
+  "type": "scenario",
+  "articles": [
+   21
+  ],
+  "question": "Firma raqobatchining bozorda allaqachon sotilayotgan mahsulotini individuallashtirish vositasiga mutlaq huquqni o‘z nomiga olib, raqobatchining shu tovarni sotishini cheklamoqchi. Bu qanday baholanadi?",
+  "key_facts": [
+   "raqobatchi xo‘jalik yurituvchi subyektning individuallashtirish vositalariga, tovarni individuallashtirish vositalariga bo‘lgan mutlaq huquqini olish orqali",
+   "avval fuqarolik muomalasiga kiritilgan tovarning realizatsiya qilinishini cheklashga qaratilgan xatti-harakatlarni sodir etish",
+   "insofsiz raqobat sifatida taqiqlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t062",
+  "type": "scenario",
+  "articles": [
+   22
+  ],
+  "question": "Vazirlik tadbirkorlarga xomashyoni faqat bitta aniq korxonadan sotib olishni buyurdi. Bu raqobat qonunchiligiga mosmi?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektlarga tovarlarni sotib olish to‘g‘risida ko‘rsatmalar berish",
+   "tovarlarni sotib oluvchilarga bunday tovarlarni realizatsiya qiladigan xo‘jalik yurituvchi subyektlarni tiqishtirish yoxud ushbu subyektlarni tanlashda cheklovlar belgilash",
+   "taqiqlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t063",
+  "type": "scenario",
+  "articles": [
+   24
+  ],
+  "question": "Litsenziya beruvchi agentlik o‘zi litsenziyalaydigan sohada o‘z ishtirokida korxona tashkil qilmoqchi. Bunga yo‘l qo‘yiladimi?",
+  "key_facts": [
+   "faoliyatning ayrim turlarini litsenziyalashni amalga oshirish vakolatlari berilgan sohalarda ushbu organlar va boshqa tashkilotlar tomonidan ular ishtirokidagi korxonalarni tashkil etishga yo‘l qo‘yilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t064",
+  "type": "scenario",
+  "articles": [
+   25
+  ],
+  "question": "Davlat ishtirokidagi korxonaga affillangan shaxs tashkil etishga 14 oy oldin vakolatli organ roziligi berilgan, lekin shu vaqtgacha ijro etilmagan. Bu rozilik hali amal qiladimi?",
+  "key_facts": [
+   "oldindan rozilik berish to‘g‘risidagi qarori, agar qaror bir yil [1 yil] ichida ijro etilmasa, o‘z kuchini yo‘qotadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t065",
+  "type": "scenario",
+  "articles": [
+   29
+  ],
+  "question": "Tender hujjatlarida buyurtmachi aniq bir ishlab chiqaruvchining mahsulotini talab qilgan. Bunga qachon yo‘l qo‘yiladi?",
+  "key_facts": [
+   "tovarning aniq ishlab chiqaruvchisini ko‘rsatish taqiqlanadi",
+   "bundan tovarlarning bir-biriga to‘g‘ri kelmasligi hollari va qonunchilikda nazarda tutilgan boshqa hollar mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t066",
+  "type": "scenario",
+  "articles": [
+   29
+  ],
+  "question": "Birjada sotuvchi tuzilgan bitimni jarima to‘lamasdan bekor qildi va bunga fors-major holatini sabab qilib ko‘rsatdi. Qaysi holatda bu qonunbuzarlik hisoblanmaydi?",
+  "key_facts": [
+   "birjada tuzilgan bitimlar va shartnomalarni jarima sanksiyalarisiz asossiz ravishda yoki muntazam asosda bekor qilish taqiqlanadi",
+   "bundan bir tarafning engib bo‘lmas kuch holatlari munosabati bilan majburiyatlarini bajarish imkoniyati yo‘qligi isbotlangan hollar, ya’ni favqulodda va oldini olib bo‘lmaydigan (fors-major) holatlar mustasno"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t067",
+  "type": "scenario",
+  "articles": [
+   42
+  ],
+  "question": "Insofsiz raqobat aniqlangan korxonaning shu bozordagi tushumi qonunbuzarlik davomida (2 yil) 10 mlrd so‘mni tashkil etgan. Unga qancha jarima solinadi?",
+  "key_facts": [
+   "insofsiz raqobatni sodir etganlik uchun tushum summasining 2 foizi miqdorida",
+   "raqobat to‘g‘risidagi qonunchilik buzilgan tovar yoki moliya bozorida tovarni realizatsiya qilishdan olingan tushum",
+   "raqobat to‘g‘risidagi qonunchilik buzilgan davrda, biroq oxirgi uch [3] yildan ortiq bo‘lmagan davrda",
+   "10 mlrd so‘mning 2 foizi = 200 mln so‘m"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t068",
+  "type": "scenario",
+  "articles": [
+   42
+  ],
+  "question": "Kichik korxona birinchi marta iqtisodiy jihatdan past ta’sirga ega qoidabuzarlik qildi. Unga jarima solinadimi?",
+  "key_facts": [
+   "iqtisodiy jihatdan past ta’sir darajasiga ega bo‘lgan buzilishini birinchi marta sodir etgan xo‘jalik yurituvchi subyektga nisbatan moliyaviy sanksiyalar qo‘llanilmaydi",
+   "unga bunday huquqbuzarlikning takroran sodir etilishiga yo‘l qo‘ymaslik haqida ogohlantirish beriladi",
+   "ogohlantirish olish shaxsni vakolatli davlat organining qarorini (taqdimnomasini, ko‘rsatmasini) bajarish majburiyatidan ozod etmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t069",
+  "type": "scenario",
+  "articles": [
+   9
+  ],
+  "question": "Ustav kapitalining 60 foizi davlatga tegishli aksiyadorlik jamiyatining oxirgi uch yildagi o‘rtacha yillik tushumi bazaviy hisoblash miqdorining 120 ming baravariga teng. Unda monopoliyaga qarshi komplaensni joriy etish majburiymi?",
+  "key_facts": [
+   "oxirgi uch yilda tovarlarni realizatsiya qilishdan olingan tushumining o‘rtacha yillik miqdori bazaviy hisoblash miqdorining yuz ming [100 000] baravaridan oshadigan",
+   "ustav fondining (ustav kapitalining) 50 foizi va undan ortig‘i davlatga tegishli bo‘lgan yuridik shaxslarda",
+   "monopoliyaga qarshi komplaens majburiy tartibda joriy etiladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t070",
+  "type": "scenario",
+  "articles": [
+   15
+  ],
+  "question": "Ustun mavqega ega deb topilgan korxona monopol tovari narxini bir haftadan keyin oshirmoqchi va yangi narxni bugun e’lon qildi. Bu qonun talabiga mosmi?",
+  "key_facts": [
+   "yangi narxlarni (tariflarni) joriy narxlar (tariflar) o‘zgartirilishidan kamida o‘n besh [15] kun oldin e’lon qilishi shart",
+   "bir hafta oldin e’lon qilish yetarli emas"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t071",
+  "type": "compound",
+  "articles": [
+   2,
+   3
+  ],
+  "question": "Xalqaro shartnomada raqobat qoidalari boshqacha belgilangan bo‘lsa qaysi biri qo‘llaniladi va qonun O‘zbekistondan tashqarida sodir etilgan harakatlarga ham tatbiq etiladimi?",
+  "key_facts": [
+   "xalqaro shartnoma qoidalari qo‘llaniladi",
+   "O‘zbekiston Respublikasi hududida va (yoki) undan tashqarida sodir etiladigan",
+   "O‘zbekiston Respublikasidagi tovar yoki moliya bozorida raqobatning cheklanishiga olib keladigan yoki olib kelishi mumkin bo‘lgan harakatlariga"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t072",
+  "type": "compound",
+  "articles": [
+   4,
+   24
+  ],
+  "question": "Davlat ulushi 30 foiz bo‘lgan korxona raqobat rivojlangan sohadagi xususiy kompaniya ustav kapitalidan ulush sotib olishi mumkinmi?",
+  "key_facts": [
+   "davlat ulushi miqdori 25 foizdan ortiq bo‘lgan yuridik shaxs davlat ishtirokidagi korxona hisoblanadi",
+   "davlat ishtirokidagi korxonalarning raqobat rivojlangan sohalarda xo‘jalik yurituvchi subyektlarning ustav fondida (ustav kapitalida) ishtirok etishiga yoki undagi ulushni olishiga yo‘l qo‘yilmaydi",
+   "bu talab O‘zbekiston Respublikasi Prezidentining va Vazirlar Mahkamasining qarorlarida nazarda tutilgan hollarga nisbatan tatbiq etilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t073",
+  "type": "compound",
+  "articles": [
+   25,
+   42
+  ],
+  "question": "Davlat ishtirokidagi korxona affillangan shaxsni vakolatli organ roziligisiz tashkil etdi. Rozilik olishning tartibi qanday edi va bu buzilish uchun qanday jarima nazarda tutilgan?",
+  "key_facts": [
+   "vakolatli davlat organiga ariza bilan murojaat qiladi",
+   "ariza kelib tushgan kundan e’tiboran ikki oy [2 oy] muddatda qaror qabul qiladi",
+   "tashkil etish tashabbuskori bo‘lgan xo‘jalik yurituvchi subyektga bazaviy hisoblash miqdorining yuz [100] baravari miqdorida"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t074",
+  "type": "compound",
+  "articles": [
+   29,
+   42
+  ],
+  "question": "Tenderda ishtirokchilar faoliyati muvofiqlashtirilgani aniqlandi. Savdo natijalari bilan nima bo‘ladi va ishtirokchilarga qanday jarima qo‘llaniladi?",
+  "key_facts": [
+   "savdolar ishtirokchilarining faoliyatini muvofiqlashtirish taqiqlanadi",
+   "savdolar natijalari bo‘yicha qabul qilingan qarorlarni va tuzilgan shartnomalarni haqiqiy emas deb topish uchun asos bo‘ladi",
+   "savdolar predmeti boshlang‘ich narxining 3 foizi miqdorida"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t075",
+  "type": "compound",
+  "articles": [
+   32,
+   42
+  ],
+  "question": "Korxona vakolatli organning axborot so‘roviga javob bermadi. Organ qanday axborot olish huquqiga ega va korxonaga qanday jarima qo‘llaniladi?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektlardan hujjatlarini va axborotini olish hamda ularning hududiga kirish huquqiga ega",
+   "talab qilib olingan hujjat, axborot va ma’lumotlar bepul taqdim etiladi",
+   "axborotni taqdim etmaganlik yoki o‘z vaqtida taqdim etmaganlik uchun xo‘jalik yurituvchi subyektlarga bazaviy hisoblash miqdorining ellik [50] baravari miqdorida"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t076",
+  "type": "compound",
+  "articles": [
+   30,
+   31
+  ],
+  "question": "Vakolatli organ xorijiy davlatlarning monopoliyaga qarshi organlari bilan qanday hamkorlik qilishi mumkin?",
+  "key_facts": [
+   "xalqaro tashkilotlar va boshqa davlatlarning monopoliyaga qarshi organlari bilan xalqaro hamkorlikni amalga oshiradi",
+   "hukumatlararo yoki idoralararo komissiyalar ishida ishtirok etadi",
+   "xalqaro shartnomalariga muvofiq boshqa davlatlarning monopoliyaga qarshi organlariga xabarnomalar, axborot olish uchun so‘rovlar yuboradi, ular bilan o‘zaro maslahatlashuvlar o‘tkazadi, axborot almashishni amalga oshiradi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t077",
+  "type": "compound",
+  "articles": [
+   22,
+   34
+  ],
+  "question": "Vazirlik buyruq chiqarib, tadbirkorni bozordan chiqarib yubordi va unga zarar yetkazdi. Bunday hujjat qabul qilish taqiqlanganmi va zarar qanday qoplanadi?",
+  "key_facts": [
+   "xo‘jalik yurituvchi subyektlarning tovar yoki moliya bozoriga kirishini cheklash yoki ularni undan chiqarib yuborish taqiqlanadi",
+   "raqobat to‘g‘risidagi qonunchilikni buzuvchi hujjat qabul qilinganligi natijasida xo‘jalik yurituvchi subyektga etkazilgan zararning o‘rni qonunchilikda belgilangan tartibda qoplanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t078",
+  "type": "compound",
+  "articles": [
+   14,
+   42
+  ],
+  "question": "Ustun mavqega ega bo‘lmagan yirik savdo tarmog‘i yetkazib beruvchilarga bitim shartlari va narxni bir tomonlama belgilay oladi. Bu qonunda qanday ataladi va uni suiiste’mol qilganlik uchun qanday jarima bor?",
+  "key_facts": [
+   "bitim shartlarini, tovarlar realizatsiya qilinadigan hududni va narxni belgilashga bir tomonlama ta’sir ko‘rsatish imkoniyatining mavjudligi ustun muzokara kuchi deb e’tirof etiladi",
+   "ustun muzokara kuchini suiiste’mol qilganlik uchun tovarni realizatsiya qilishdan olingan tushum summasining 5 foizi miqdorida",
+   "raqobat to‘g‘risidagi qonunchilik buzilgan davrda, biroq oxirgi uch [3] yildan ortiq bo‘lmagan davrda"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t079",
+  "type": "compound",
+  "articles": [
+   36,
+   40
+  ],
+  "question": "Raqobat ishida manfaatdor shaxs sifatida qatnashgan kompaniya organ qaroridan norozi. Ishda kimlar ishtirok etuvchi shaxs hisoblanadi va ular qaror ustidan qayerga shikoyat qila oladi?",
+  "key_facts": [
+   "vakolatli davlat organi; o‘ziga nisbatan ish yuritilayotgan shaxs; huquqlari va qonuniy manfaatlariga daxl qilinayotgan manfaatdor shaxslar",
+   "bevosita sudga yoki bo‘ysunuv tartibida yuqori turuvchi organga yoxud mansabdor shaxsga shikoyat qilishga haqli",
+   "yuqori turuvchi organga shikoyat qilinishi sudga shikoyat qilish huquqini istisno etmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t080",
+  "type": "compound",
+  "articles": [
+   8,
+   23
+  ],
+  "question": "Vazirlik ayrim korxonalarga subsidiya berishni nazarda tutuvchi qaror loyihasini tayyorlamoqda. Loyihani vakolatli organga kiritish shartmi va organ xulosasi qanday ahamiyatga ega?",
+  "key_facts": [
+   "davlat yordami berilishini nazarda tutuvchi normativ-huquqiy hujjatlar loyihalari ularning raqobatga ta’sirini baholash uchun vakolatli davlat organiga majburiy tartibda kiritiladi",
+   "vakolatli davlat organining xulosasi normativ-huquqiy hujjatlarni qabul qilish chog‘ida majburiy tartibda ko‘rib chiqiladi",
+   "imtiyozlar, kafolatlar, preferentsiyalar belgilanishini nazarda tutuvchi loyihalar faqat vakolatli davlat organining xulosalari mavjud bo‘lgan taqdirda qabul qilinadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t081",
+  "type": "compound",
+  "articles": [
+   6,
+   24
+  ],
+  "question": "Davlatning iqtisodiyotdagi ishtirokini qisqartirish raqobat siyosatining yo‘nalishi sifatida belgilanganmi va bu davlat ishtirokidagi korxonalarga qanday cheklovlarda namoyon bo‘ladi?",
+  "key_facts": [
+   "tovar va moliya bozorlarining ishtirokchilari uchun teng shart-sharoitlarni belgilash hamda davlatning iqtisodiyotdagi ishtirokini qisqartirish",
+   "besh [5] va undan ortiq xususiy tadbirkorlik subyekti faoliyat yuritib kelayotgan, raqobat rivojlangan sohalarda davlat ishtirokidagi korxonani tashkil etishga yo‘l qo‘yilmaydi",
+   "davlat ishtirokidagi korxonalarning raqobat rivojlangan sohalarda o‘z asosiy faoliyatiga bog‘liq bo‘lmagan qo‘shimcha faoliyat bilan shug‘ullanishiga yo‘l qo‘yilmaydi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t082",
+  "type": "compound",
+  "articles": [
+   8,
+   41
+  ],
+  "question": "Iste’molchilar huquqlarini himoya qiluvchi jamoat birlashmasi raqobat qonunchiligiga rioya etilishini nazorat qila oladimi va uning takliflari asosida amaldagi hujjatlar o‘rganilishi mumkinmi?",
+  "key_facts": [
+   "raqobatni rivojlantirishga ko‘maklashish hamda iste’molchilarning huquqlari va qonuniy manfaatlarini raqobatga qarshi harakatlardan himoya qilish maqsadiga ega bo‘lgan jamoat birlashmalari",
+   "jamoatchilik nazoratini amalga oshirishga haqli",
+   "o‘rganish jamoatchilik nazorati subyektlarining takliflari va tavsiyalariga asosan ham o‘tkaziladi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t083",
+  "type": "compound",
+  "articles": [
+   16,
+   17
+  ],
+  "question": "Tabiiy monopoliya tariflarini kim tartibga soladi va tabiiy monopoliya subyekti bu organga nimalarni taqdim etishi shart?",
+  "key_facts": [
+   "O‘zbekiston Respublikasi Vazirlar Mahkamasi vakolat bergan organ tomonidan amalga oshiriladi",
+   "o‘z tovarlari narxlarining (tariflarining) loyihalarini hamda ular bo‘yicha hisob-kitoblarni taqdim etadi",
+   "tovarlarning narxlarini (tariflarini) belgilash uchun ishonchli axborotni taqdim etishi",
+   "to‘g‘ridan-to‘g‘ri xarajatlarning alohida-alohida hisobini yuritishi shart"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t084",
+  "type": "compound",
+  "articles": [
+   9,
+   13
+  ],
+  "question": "Bozordagi ulushi 42 foiz bo‘lgan xususiy korxonaning tushumi chegaradan yuqori. U ustun mavqega ega hisoblanadimi va monopoliyaga qarshi komplaensni joriy etishi shartmi?",
+  "key_facts": [
+   "bozordagi ulushi 40 foizni va undan ortiqni tashkil etsa ustun mavqe deb e’tirof etiladi",
+   "tovar yoki moliya bozorida ustun mavqega ega bo‘lgan xo‘jalik yurituvchi subyektlarda monopoliyaga qarshi komplaens majburiy tartibda joriy etiladi",
+   "monopoliyaga qarshi komplaensni joriy etish maqsadida mas’ul shaxs tayinlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t085",
+  "type": "compound",
+  "articles": [
+   13,
+   18
+  ],
+  "question": "Raqamli platforma operatorining ustun mavqeini aniqlash tartibini kim belgilaydi va ustun mavqedagi operatorga qanday harakatlar taqiqlangan?",
+  "key_facts": [
+   "raqamli platforma operatorining ustun mavqeini aniqlash va e’tirof etish tartibi O‘zbekiston Respublikasi Vazirlar Mahkamasi tomonidan belgilanadi",
+   "ma’lumotlar, texnologiyalar va raqamli mahsulotlardan foydalanish haqidagi talablarni belgilash orqali raqobatni cheklaydigan harakatlarni bajarish taqiqlanadi"
+  ],
+  "answerable": true
+ },
+ {
+  "id": "t086",
+  "type": "unanswerable",
+  "articles": [
+   27
+  ],
+  "question": "Iqtisodiy konsentratsiyaga rozilik arizasini ko‘rib chiqqanlik uchun yig‘im miqdori necha bazaviy hisoblash miqdoriga teng?",
+  "key_facts": [
+   "Qonunda arizani ko‘rib chiqqanlik uchun qonunchilikda belgilangan tartibda yig‘im undirilishi aytilgan",
+   "Yig‘imning aniq miqdori ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t087",
+  "type": "unanswerable",
+  "articles": [
+   11
+  ],
+  "question": "Narx xarajatlardan necha foiz yuqori bo‘lsa, u monopol yuqori narx deb topiladi?",
+  "key_facts": [
+   "Qonun narx va xarajatlar o‘rtasidagi tafovut «juda yuqori» bo‘lishi mezonini beradi",
+   "Aniq foiz chegarasi ushbu Qonunda belgilanmagan",
+   "Tovarning monopol yuqori narxi Vazirlar Mahkamasi tomonidan belgilangan tartibda aniqlanadi"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t088",
+  "type": "unanswerable",
+  "articles": [
+   42
+  ],
+  "question": "Qaysi qoidabuzarliklar iqtisodiy jihatdan past ta’sir darajasiga ega deb hisoblanadi? To‘liq ro‘yxatini keltiring.",
+  "key_facts": [
+   "Bunday buzilishlar hollari Vazirlar Mahkamasi tomonidan belgilanadi",
+   "Ro‘yxat ushbu Qonunda keltirilmagan",
+   "Birinchi marta sodir etilganda moliyaviy sanksiya qo‘llanilmaydi, ogohlantirish beriladi"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t089",
+  "type": "unanswerable",
+  "articles": [
+   13
+  ],
+  "question": "Hozirgi bazaviy hisoblash miqdori bo‘yicha ustun mavqe uchun 30 ming baravarlik tushum chegarasi so‘mda qancha bo‘ladi?",
+  "key_facts": [
+   "Qonun chegarani bazaviy hisoblash miqdorining o‘ttiz ming [30 000] baravari sifatida belgilaydi",
+   "Bazaviy hisoblash miqdorining so‘mdagi qiymati ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t090",
+  "type": "unanswerable",
+  "articles": [
+   30,
+   44
+  ],
+  "question": "Kartel tuzganlik uchun necha yilgacha ozodlikdan mahrum qilish jazosi nazarda tutilgan?",
+  "key_facts": [
+   "Vakolatli organ jinoyat alomatlari bo‘yicha materiallarni tegishli organlarga yuboradi",
+   "Aybdor shaxslar belgilangan tartibda javobgar bo‘ladi",
+   "Jinoiy jazo turlari va muddatlari ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t091",
+  "type": "unanswerable",
+  "articles": [
+   35,
+   42
+  ],
+  "question": "Raqobat qonunchiligini buzganlik bo‘yicha ish qo‘zg‘atishning eskirish muddati necha yil?",
+  "key_facts": [
+   "Ish qo‘zg‘atish yoki sanksiya qo‘llashning eskirish muddati ushbu Qonunda belgilanmagan",
+   "Jarima hisoblashda tushum qonunbuzarlik davrida, biroq oxirgi uch [3] yildan ortiq bo‘lmagan davr uchun olinadi"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t092",
+  "type": "unanswerable",
+  "articles": [
+   7
+  ],
+  "question": "Raqobat qo‘mitasi raisi kim tomonidan va necha yil muddatga tayinlanadi?",
+  "key_facts": [
+   "Qonunda qo‘mita Prezidentga va Oliy Majlis Senatiga hisobdor ekani belgilangan",
+   "Raisning tayinlanish tartibi va vakolat muddati ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t093",
+  "type": "unanswerable",
+  "articles": [
+   33,
+   34
+  ],
+  "question": "Kartel tufayli zarar ko‘rgan xaridor zararni uch baravar miqdorida undira oladimi?",
+  "key_facts": [
+   "Huquqlari buzilgan shaxslar da’vo arizasi bilan sudga murojaat etish huquqiga ega",
+   "Zarar qonunchilikda belgilangan tartibda qoplanadi",
+   "Zararni karrali (masalan, uch baravar) miqdorda undirish ushbu Qonunda nazarda tutilmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t094",
+  "type": "unanswerable",
+  "articles": [
+   20
+  ],
+  "question": "Kartel haqida ikkinchi bo‘lib xabar bergan ishtirokchining jarimasi necha foizga kamaytiriladi?",
+  "key_facts": [
+   "Qonun faqat birinchi bo‘lib ixtiyoriy ariza bergan ishtirokchini ma’muriy va moliyaviy javobgarlikdan ozod qiladi",
+   "Keyingi arizachilar uchun jarimani kamaytirish foizi ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t095",
+  "type": "unanswerable",
+  "articles": [
+   9
+  ],
+  "question": "Majburiy monopoliyaga qarshi komplaensni joriy etish uchun korxonalarga qancha muddat beriladi?",
+  "key_facts": [
+   "Komplaensni tashkil qilish va joriy etish tartibi qonunchilikda belgilanadi",
+   "Joriy etish muddati ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t096",
+  "type": "unanswerable",
+  "articles": [
+   4,
+   16
+  ],
+  "question": "Qaysi sohalar, masalan elektr energetikasi yoki temir yo‘l, tabiiy monopoliya sohalari ro‘yxatiga kiradi?",
+  "key_facts": [
+   "Qonun tabiiy monopoliya tushunchasini umumiy ta’riflaydi",
+   "Tabiiy monopoliya sohalarining ro‘yxati ushbu Qonunda keltirilmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t097",
+  "type": "unanswerable",
+  "articles": [
+   8
+  ],
+  "question": "Vakolatli organ normativ-huquqiy hujjat loyihasi bo‘yicha raqobatga ta’sirni baholash xulosasini necha ish kunida berishi kerak?",
+  "key_facts": [
+   "Loyihalar vakolatli organning xulosalari mavjud bo‘lgan taqdirda qabul qilinadi",
+   "Baholash tartibi qonunchilikda belgilanadi",
+   "Xulosa berish muddati ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t098",
+  "type": "unanswerable",
+  "articles": [
+   16
+  ],
+  "question": "Tabiiy monopoliya tariflarini bir yilda necha foizdan ko‘p oshirish mumkin emas?",
+  "key_facts": [
+   "Tariflarni Vazirlar Mahkamasi vakolat bergan organ tartibga soladi",
+   "Tariflarni oshirishning yillik chegarasi ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t099",
+  "type": "unanswerable",
+  "articles": [
+   13
+  ],
+  "question": "Raqamli platforma operatori nechta foydalanuvchiga ega bo‘lsa, ustun mavqega ega deb topiladi?",
+  "key_facts": [
+   "Raqamli platforma operatorining ustun mavqeini aniqlash va e’tirof etish tartibi Vazirlar Mahkamasi tomonidan belgilanadi",
+   "Foydalanuvchilar soni bo‘yicha chegara ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ },
+ {
+  "id": "t100",
+  "type": "unanswerable",
+  "articles": [
+   43
+  ],
+  "question": "Raqobat nizolarida sudga murojaat qilishdan oldin majburiy pretenziya tartibi bormi va uning muddati necha kun?",
+  "key_facts": [
+   "Raqobat sohasidagi nizolar qonunchilikda belgilangan tartibda hal etiladi",
+   "Sudgacha pretenziya tartibi va uning muddati ushbu Qonunda belgilanmagan"
+  ],
+  "answerable": false
+ }
+]

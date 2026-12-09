@@ -26,3 +26,4 @@ skills-lock.json
 .impeccable/mocks/
 .impeccable/live/
 groq.env
+!experiments/ail-journal/data/
