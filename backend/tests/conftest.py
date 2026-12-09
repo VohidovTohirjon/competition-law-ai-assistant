@@ -1,14 +1,15 @@
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 
 TEST_ROOT = Path(__file__).parent
 RUN_ID = str(os.getpid())
-DB_PATH = Path("/tmp") / f"raqobat-tests-{RUN_ID}.db"
-DATA_PATH = Path("/tmp") / f"raqobat-tests-data-{RUN_ID}"
+DB_PATH = Path(tempfile.gettempdir()) / f"raqobat-tests-{RUN_ID}.db"
+DATA_PATH = Path(tempfile.gettempdir()) / f"raqobat-tests-data-{RUN_ID}"
 os.environ.update({
     "DATABASE_URL": f"sqlite:///{DB_PATH}",
     "SECRET_KEY": "test-secret-key-that-is-longer-than-thirty-two-characters",
