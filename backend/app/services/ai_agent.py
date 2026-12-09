@@ -11,6 +11,7 @@ from ..config import get_settings
 from ..models import Chunk, NhhDocument, User
 from . import answer_cache
 from .analytics import analytics_answer, is_analytics_question
+from . import claim_verifier
 from .llm import llm
 from .legal_facts import (deterministic_legal_fact_answer, enumeration_block,
                           missing_enumeration_items, source_enumeration)
@@ -176,7 +177,7 @@ GENERAL_LEGAL_WARNING = (
     "«Huquqiy qidiruv» rejimini tanlang."
 )
 
-LEGAL_SYSTEM_PROMPT = (
+LEGAL_SYSTEM_PROMPT_V1 = (
     "Siz raqobat huquqi bo‘yicha huquqiy yordamchisiz. Faqat TEKSHIRILGAN MANBALAR bo‘limidagi "
     "parchalarga tayanib, o‘zbek lotin alifbosida to‘liq, tushunarli va professional javob "
     "yozing. Tuzilma: (1) savolga to‘g‘ridan-to‘g‘ri javob; (2) huquqiy asos — qaysi modda nima "
@@ -197,6 +198,27 @@ LEGAL_SYSTEM_PROMPT = (
     "«Majburiyatlar:» deb ajratib bering. Manbadagi rasmiy atamalarni saqlang. Yetarli asos "
     "bo‘lmasa buni aniq ayting."
 )
+
+# Rules added after reading 86 real answers to the development questions (journal
+# study): each sentence targets an error class that was observed, not a hypothetical.
+LEGAL_PROMPT_RULES_V2 = (
+    " QAT’IY QOIDALAR: (a) Raqam, foiz, summa, muddat va so‘z bilan yozilgan sonlarni manbadagidek "
+    "aynan ko‘chiring; birlik almashtirmang, hisoblamang, yaxlitlamang. (b) Ro‘yxat bandlarini "
+    "o‘zingiz sanab «quyidagi N ta» demang; band yoki qism raqamini faqat manbada yozilgan bo‘lsa "
+    "keltiring. (c) Inkor, istisno va shartni teskarisiga o‘zgartirmang: «asossiz», «qo‘llanilmaydi», "
+    "«taqiqlanadi», «bundan mustasno», «-dan tashqari» so‘zlarini manbadagidek saqlang. "
+    "(d) Davlat organi va hujjat nomini faqat manbadagidek yozing; manbada yo‘q organni qo‘shmang. "
+    "(e) «va hokazo», «va boshqalar», «taxminan», «ehtimol», «balki», «odatda» kabi noaniq so‘zlarni "
+    "ishlatmang; ikkilanmang: manbada bor narsani aniq ayting, yo‘q narsani «taqdim etilgan "
+    "manbalarda ko‘rsatilmagan» deb ayting. (f) Har bir blokda faqat o‘sha blok source_ids da "
+    "ko‘rsatilgan manbadagi da’vo bo‘lsin; bir moddadagi raqam yoki shartni boshqa moddaga "
+    "bog‘lamang. (g) Savolga manbalarda javob bo‘lmasa, taxmin qilmang: birinchi blokda «Taqdim "
+    "etilgan manbalarda bu masala tartibga solinmagan» deb yozing va eng yaqin manbada nima "
+    "deyilganini qisqa ayting. (h) Javob ko‘pi bilan 6 ta blok bo‘lsin; uzun ro‘yxatni bitta "
+    "blok ichida qisqa bandlar bilan bering."
+)
+
+LEGAL_SYSTEM_PROMPT = LEGAL_SYSTEM_PROMPT_V1 + LEGAL_PROMPT_RULES_V2
 
 NO_SOURCES_ANSWER = (
     "Mavjud normativ-huquqiy hujjatlar bazasida ushbu savolga yetarli huquqiy asos "
@@ -490,14 +512,79 @@ def _render_legal_blocks(value: dict, sources: list[dict]) -> tuple[str, tuple[i
     return "\n\n".join(lines), tuple(used)
 
 
+LEGAL_STRUCTURE_SUFFIX = (
+    " Javobni answer_blocks tuzilmasida qaytaring. Har bir blokda faqat "
+    "manbada mavjud da'voni yozing va L1, L2 ko‘rinishidagi source_ids bering. "
+    "O‘zbek lotin yozuvida tabiiy va ixcham bayon qiling."
+)
+PRUNED_WARNING = ("Javobning manbaga mos kelmagan qismi olib tashlandi; quyidagi qism tekshirilgan "
+                  "manbalarga mos.")
+
+
+def _trace_validation(validation) -> dict:
+    return {"valid": validation.valid, "codes": list(validation.codes),
+            "violations": list(validation.violations), "repairable": validation.repairable}
+
+
+def _trace_verification(verification) -> dict | None:
+    if verification is None:
+        return None
+    return {"error": verification.error,
+            "verdicts": [{"block": v.block, "verdict": v.verdict, "problem": v.problem}
+                         for v in verification.verdicts]}
+
+
+async def _prune_to_supported(structured: dict, sources: list[dict], evidence_extra: str,
+                              verification, trace: list | None):
+    """Keep the blocks of the last attempt that pass both the deterministic checks and
+    the claim verifier. Returns (answer, used ids) or None when nothing useful survives."""
+    blocks = [block for block in (structured.get("answer_blocks") or []) if isinstance(block, dict)]
+    passing: list[int] = []
+    for index, block in enumerate(blocks):
+        rendered = _render_legal_blocks({"answer_blocks": [block]}, sources)
+        if rendered and validate_legal_answer(rendered[0], sources, evidence_extra).valid:
+            passing.append(index)
+    if not passing:
+        return None
+    if verification is None or verification.error or len(verification.verdicts) != len(blocks):
+        verification = await claim_verifier.verify_blocks([blocks[i] for i in passing], sources)
+        supported = {passing[v.block - 1] for v in verification.verdicts if v.verdict == "SUPPORTED"}
+    else:
+        supported = {v.block - 1 for v in verification.verdicts if v.verdict == "SUPPORTED"}
+    if verification.error:
+        return None
+    kept = [blocks[i] for i in passing if i in supported]
+    if trace is not None:
+        trace.append({"stage": "prune", "blocks": len(blocks), "kept": len(kept),
+                      "verifier": _trace_verification(verification)})
+    # A lone heading or lead-in sentence is not an answer.
+    if not kept or sum(len(block.get("text", "")) for block in kept) < 60:
+        return None
+    rendered = _render_legal_blocks({"answer_blocks": kept}, sources)
+    if not rendered:
+        return None
+    validation = validate_legal_answer(rendered[0], sources, evidence_extra)
+    if not validation.valid:
+        return None
+    return validation.answer, validation.used_citation_ids
+
+
 async def generate_grounded_legal(system: str, prompt: str,
                                   sources: list[dict], *,
                                   question: str = "",
                                   additional_evidence: str = "",
                                   compact_prompt: str | None = None,
                                   budget_kind: str = "legal",
-                                  allow_external: bool = True) -> GroundedGeneration:
-    """Bounded generate -> validate -> one correction -> extractive fallback pipeline."""
+                                  allow_external: bool = True,
+                                  trace: list | None = None) -> GroundedGeneration:
+    """Bounded generate -> validate -> verify -> one correction -> prune -> extractive fallback.
+
+    With the claim verifier off (LEGAL_CLAIM_VERIFIER=false) this is the original
+    pipeline: a hard grounding failure goes straight to the extractive fallback. With it
+    on, every failure earns one correction round that quotes the previous answer and
+    the exact problems, and an answer that still fails is pruned to its verified blocks
+    before the fallback is used. `trace`, when given, receives every stage (experiments).
+    """
     if not allow_external:
         answer, verified = extractive_legal_fallback(sources, question=question)
         return GroundedGeneration(
@@ -505,8 +592,16 @@ async def generate_grounded_legal(system: str, prompt: str,
             "Maxfiy yoki ichki ma’lumot tashqi AI xizmatiga yuborilmadi; faqat lokal tekshirilgan parchalar ko‘rsatildi.",
             "confidential_external_blocked",
         )
+    settings = get_settings()
+    verify = settings.legal_claim_verifier
+    # The user's own question is evidence for names and figures it contains: an answer
+    # that repeats "Oliy Majlis Senati" from the question has not invented it.
+    evidence_extra = "\n".join(value for value in (additional_evidence, question) if value)
     last_violations: tuple[str, ...] = ()
-    budget = get_settings().max_tokens_for(budget_kind)
+    last_structured: dict | None = None
+    last_verification = None
+    previous_answer = ""
+    budget = settings.max_tokens_for(budget_kind)
     try:
         for attempt in range(2):
             request = re.sub(r"\[MANBA\s+(\d+)\]", r"[L\1]", prompt)
@@ -516,46 +611,78 @@ async def generate_grounded_legal(system: str, prompt: str,
                     "faqat berilgan manbalarga tayangan yangi to‘liq javob qaytaring:\n- "
                     + "\n- ".join(last_violations)
                 )
+                if verify and previous_answer:
+                    request += ("\n\nOLDINGI JAVOB (to‘g‘ri qismlarini saqlang, xatolarini "
+                                "manbadagi aniq matn bilan almashtiring):\n" + previous_answer[:3000])
             structured = await llm.generate_structured(
-                system + " Javobni answer_blocks tuzilmasida qaytaring. Har bir blokda faqat "
-                "manbada mavjud da'voni yozing va L1, L2 ko‘rinishidagi source_ids bering. "
-                "O‘zbek lotin yozuvida tabiiy va ixcham bayon qiling.",
-                request, LEGAL_ANSWER_SCHEMA, max_tokens=budget,
+                system + LEGAL_STRUCTURE_SUFFIX, request, LEGAL_ANSWER_SCHEMA, max_tokens=budget,
             )
             rendered = _render_legal_blocks(structured, sources)
             if not rendered:
                 last_violations = ("Javob bloklari yoki manba identifikatorlari yaroqsiz",)
+                if trace is not None:
+                    trace.append({"stage": "generate", "attempt": attempt + 1,
+                                  "structured": structured, "answer": None,
+                                  "violations": list(last_violations)})
                 continue
             generated, _ = rendered
-            validation = validate_legal_answer(generated, sources, additional_evidence)
+            last_structured, previous_answer = structured, generated
+            validation = validate_legal_answer(generated, sources, evidence_extra)
             uncovered = _uncovered_compound_sources(question, sources, validation.used_citation_ids)
-            if validation.valid and not uncovered:
+            verification = None
+            if verify and validation.valid and not uncovered:
+                verification = await claim_verifier.verify_blocks(
+                    structured.get("answer_blocks") or [], sources)
+                last_verification = verification
+            if trace is not None:
+                trace.append({"stage": "generate", "attempt": attempt + 1, "structured": structured,
+                              "answer": generated, "validation": _trace_validation(validation),
+                              "uncovered": list(uncovered),
+                              "verifier": _trace_verification(verification)})
+            # A verifier outage does not block an answer that passed every deterministic
+            # check: the deterministic layer is the guarantee, the verifier an extra.
+            verified_ok = verification is None or verification.ok or bool(verification.error)
+            if validation.valid and not uncovered and verified_ok:
                 return GroundedGeneration(
                     latin_legal_answer(validation.answer),
                     used_sources(sources, validation.used_citation_ids),
                     "ok",
                     None,
                 )
-            last_violations = validation.violations or (
-                "Savol bir nechta huquqiy tushunchani qamrab oladi; har bir tekshirilgan "
-                "manbaga alohida javob bloki va citation bering: "
-                + ", ".join(f"[{value}]" for value in uncovered),
-            )
+            if validation.violations:
+                last_violations = validation.violations
+            elif uncovered:
+                last_violations = (
+                    "Savol bir nechta huquqiy tushunchani qamrab oladi; har bir tekshirilgan "
+                    "manbaga alohida javob bloki va citation bering: "
+                    + ", ".join(f"[{value}]" for value in uncovered),
+                )
+            else:
+                last_violations = verification.violations()
             logger.warning(
                 "Grounding validation failed request_type=legal attempt=%s violations=%s answer=%r",
                 attempt + 1, "; ".join(last_violations), generated[:400],
             )
             # A factual grounding failure (invented article, citation, number, date,
-            # quote or legal identifier) is not worth a second generation: the
-            # verified extractive answer is both faster and safer. Only a
-            # presentation-level problem earns a correction round.
-            repairable = validation.repairable if validation.violations else bool(uncovered)
+            # quote or legal identifier) is not worth a second generation in the
+            # original pipeline: the verified extractive answer is faster and safer.
+            # With the verifier on, the correction quotes the exact problem and the
+            # previous answer, which fixes most of them (journal study).
+            repairable = verify or (validation.repairable if validation.violations else bool(uncovered))
             if not repairable:
                 logger.info(
                     "Skipping correction call request_type=legal reason=hard_grounding_failure "
                     "codes=%s", ",".join(validation.codes),
                 )
                 break
+        if verify and last_structured is not None:
+            pruned = await _prune_to_supported(
+                last_structured, sources, evidence_extra,
+                last_verification if last_structured else None, trace)
+            if pruned:
+                answer, used_ids = pruned
+                return GroundedGeneration(latin_legal_answer(answer), used_sources(sources, used_ids),
+                                          "ok", PRUNED_WARNING, "pruned")
     except HTTPException as exc:
         reason = _failure_reason(exc)
         answer, verified = extractive_legal_fallback(sources, question=question)

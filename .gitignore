@@ -25,3 +25,4 @@ skills-lock.json
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/live/
+groq.env

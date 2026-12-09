@@ -38,9 +38,21 @@ class Settings(BaseSettings):
     # Completion budgets per request type. A short chat answer must not reserve the
     # same decode budget as a multi-page official draft.
     llm_max_tokens_general: int = 512
-    llm_max_tokens_legal: int = 1024
+    # gpt-oss spends part of the completion budget on reasoning: at 1024 tokens one
+    # legal answer in ten was cut off mid-list (journal study, dev set).
+    llm_max_tokens_legal: int = 2048
     llm_max_tokens_document: int = 1024
     llm_max_tokens_drafting: int = 3200
+
+    # Second-opinion check of every generated legal answer: a model reads each answer
+    # block against its cited sources and reports contradicted or unsupported claims,
+    # which feed the correction round. Empty model = the generation model.
+    legal_claim_verifier: bool = True
+    legal_verifier_model: str = "openai/gpt-oss-120b"
+    legal_verifier_max_tokens: int = 2048
+    # Retries after a verifier provider error (rate limit, outage). Production keeps one;
+    # experiments raise it so an unverified answer is never counted as verified.
+    legal_verifier_retries: int = 0
 
     groq_api_key: str = ""
     groq_model: str = ""

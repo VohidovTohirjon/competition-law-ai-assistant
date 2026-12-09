@@ -22,6 +22,9 @@ os.environ.update({
     "GROQ_REASONING_EFFORT": "low",
     "LLM_MAX_TOKENS_GENERAL": "512",
     "LLM_MAX_TOKENS_LEGAL": "1024",
+    # The claim verifier is a second model call; tests that pin call counts keep it off
+    # and test_claim_verifier.py switches it on per case.
+    "LEGAL_CLAIM_VERIFIER": "false",
     "CONTEXT_MAX_CHARS": "18000",
     # Tests monkeypatch the model per case; a reused answer would cross-contaminate them.
     "ANSWER_CACHE_ENABLED": "false",

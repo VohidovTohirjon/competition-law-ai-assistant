@@ -123,6 +123,11 @@ def _local_profile(settings) -> ProviderProfile:
     )
 
 
+# Experiments set this to a list to record every successful call (model, tokens,
+# latency). None in the application: nothing is collected.
+USAGE_LOG: list | None = None
+
+
 class OpenAICompatibleProvider:
     """One endpoint with a priority-ordered model pool and per-model cooldowns."""
 
@@ -393,6 +398,13 @@ class OpenAICompatibleProvider:
                     break
                 usage = body.get("usage") if isinstance(body, dict) else None
                 self._last_model_used = model
+                if USAGE_LOG is not None:
+                    USAGE_LOG.append({
+                        "request_type": diagnostic_type, "model": model,
+                        "prompt_tokens": usage.get("prompt_tokens") if isinstance(usage, dict) else None,
+                        "completion_tokens": usage.get("completion_tokens") if isinstance(usage, dict) else None,
+                        "ms": round((time.monotonic() - started) * 1000),
+                    })
                 logger.info(
                     "AI provider request_type=%s provider=%s model_call=%s provider_status=ok "
                     "model=%s input_tokens=%s output_tokens=%s request_id=%s elapsed_ms=%s",
