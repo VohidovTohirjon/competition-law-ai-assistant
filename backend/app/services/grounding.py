@@ -1,6 +1,8 @@
 import re
 from dataclasses import dataclass
 
+from app.services import claim_checks
+
 
 APOSTROPHES = str.maketrans({
     "’": "'", "‘": "'", "ʻ": "'", "`": "'", "ʼ": "'",
@@ -41,6 +43,9 @@ REPAIRABLE_VIOLATIONS = frozenset({
     # A clause number the evidence does not carry: the surrounding claim is usually
     # sound, so one rewrite is cheaper and better than dropping to raw excerpts.
     "band_unsupported",
+    # v4: a self-counted list ("quyidagi 13 ta holat") or a hedge ("va hokazo") is a
+    # wording problem the model can fix when told.
+    "count_unsupported", "hedged_claim",
 })
 
 
@@ -246,10 +251,13 @@ def _number_supported(number: str, normalized_evidence: str, latin_evidence: str
 
 def _unsupported_numbers(answer: str, evidence: str) -> list[str]:
     prose = CITATION_RE.sub("", answer)
-    prose = ARTICLE_RE.sub("", prose)
-    prose = re.sub(r"\b\d{1,3}\s*[-‐‑‒–—.]?\s*(?:band|банд|qism|қисм|bo‘lim|bo'lim)\w*", "", prose,
+    # Removed references leave a word behind: an empty string would leave the next
+    # figure at the start of the line, where it is mistaken for a list enumerator
+    # ("7-moddada 40 foiz" -> "40 foiz" -> "foiz").
+    prose = ARTICLE_RE.sub("modda", prose)
+    prose = re.sub(r"\b\d{1,3}\s*[-‐‑‒–—.]?\s*(?:band|банд|qism|қисм|bo‘lim|bo'lim)\w*", "band", prose,
                    flags=re.IGNORECASE)
-    prose = DOCUMENT_ID_RE.sub("", prose)
+    prose = DOCUMENT_ID_RE.sub("hujjat", prose)
     prose = _compact_digits(_strip_structure_numbers(prose))
     claimed = set(re.findall(r"\b\d+(?:[.,]\d+)?\b", prose))
     normalized_evidence = _compact_digits(normalize_text(evidence))
@@ -334,8 +342,24 @@ def _repeated_item(answer: str) -> str | None:
     return None
 
 
+class _FigureMatcher:
+    """The validator's own figure parsing, exposed to the per-source check."""
+
+    @staticmethod
+    def claimed(text: str) -> list[str]:
+        return _unsupported_numbers(text, "")
+
+    @staticmethod
+    def ok(number: str, evidence: str) -> bool:
+        return _number_supported(number, _compact_digits(normalize_text(evidence)),
+                                 normalize_text(_map_cyrillic(evidence)).replace("‘", "'").replace("’", "'"))
+
+
+_FIGURES = _FigureMatcher()
+
+
 def validate_legal_answer(answer: str, sources: list[dict],
-                          additional_evidence: str = "") -> GroundingValidation:
+                          additional_evidence: str = "", *, strict: bool = True) -> GroundingValidation:
     checked = normalize_generated_terminology(answer.strip())
     sources_by_id = {source["citation_number"]: source for source in sources}
     allowed_ids = set(sources_by_id)
@@ -407,6 +431,33 @@ def validate_legal_answer(answer: str, sources: list[dict],
     repeated = _repeated_item(checked)
     if repeated:
         fail("repetition", f"Javobda bir xil band takrorlangan: {repeated[:60]}")
+    if strict:
+        evidence_by_id = {
+            source["citation_number"]: f"{source.get('article_or_clause') or ''}\n"
+                                       f"{_map_cyrillic(_evidence_of(source))}"
+            for source in sources}
+        label_by_id = {source["citation_number"]: _map_cyrillic(source.get("article_or_clause") or "")
+                       for source in sources}
+        moved = claim_checks.wrong_source_figures(checked, evidence_by_id, _FIGURES)
+        if moved:
+            fail("number_wrong_source", "Raqam boshqa manbadan olingan: " + ", ".join(moved))
+        moved_articles = claim_checks.wrong_source_articles(checked, evidence_by_id, label_by_id)
+        if moved_articles:
+            fail("article_wrong_source", "Modda boshqa manbaga bog‘langan: " + ", ".join(moved_articles))
+        flipped = claim_checks.polarity_mismatches(checked, evidence_by_id)
+        if flipped:
+            fail("polarity_mismatch", "Manbaga nisbatan ma’no teskari: " + "; ".join(flipped[:3]))
+        names = claim_checks.unsupported_institutions(
+            checked, "\n".join(evidence_by_id.values()), additional_evidence)
+        if names:
+            fail("name_unsupported", "Dalilda yo‘q tashkilot nomi: " + ", ".join(names))
+        counts = claim_checks.self_counts(checked, "\n".join(evidence_by_id.values()) + additional_evidence,
+                                          _number_in_words)
+        if counts:
+            fail("count_unsupported", "Manbada ko‘rsatilmagan sanoq: " + ", ".join(counts))
+        hedged = claim_checks.hedges(checked, "\n".join(evidence_by_id.values()))
+        if hedged:
+            fail("hedged_claim", "Noaniq ifoda: " + ", ".join(hedged))
 
     return GroundingValidation(
         valid=not violations,
