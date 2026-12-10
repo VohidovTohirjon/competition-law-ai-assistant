@@ -627,6 +627,7 @@ async def generate_grounded_legal(system: str, prompt: str,
                 continue
             generated, _ = rendered
             last_structured, previous_answer = structured, generated
+            last_verification = None  # verdicts belong to one attempt only
             validation = validate_legal_answer(generated, sources, evidence_extra)
             uncovered = _uncovered_compound_sources(question, sources, validation.used_citation_ids)
             verification = None
