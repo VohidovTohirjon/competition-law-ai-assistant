@@ -122,6 +122,9 @@ async def main() -> None:
         return
     from run_pipeline import load_key
     load_key(args.key_file)
+    # build_cases() already imported app.* and cached settings without the key.
+    from app.config import get_settings
+    get_settings.cache_clear()
     from app.services.claim_verifier import verify_blocks
 
     out = HERE / "results" / "verifier_faults.jsonl"
