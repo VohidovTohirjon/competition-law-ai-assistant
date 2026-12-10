@@ -195,13 +195,20 @@ async def main() -> None:
         numbers = retriever.top(q["question"], args.k) if retriever else list(q["articles"])
         sources = [dict(articles[n], citation_number=i) for i, n in enumerate(numbers, 1)]
         retries, row = 0, None
-        for retries in range(8):
+        # Retry until a real measurement: a provider failure, or (P1) a verifier error
+        # that made the pipeline fail open, is never recorded. Waits cover the daily cap.
+        while True:
             row = await run_one(q, sources, args.pipeline)
-            if row["failure_reason"] not in PROVIDER_FAILURES:
+            verifier_error = args.pipeline == "P1" and any(
+                (t.get("verifier") or {}).get("error") for t in row["trace"] or [])
+            if row["failure_reason"] not in PROVIDER_FAILURES and not verifier_error:
                 break
-            wait = min(30 * 2 ** retries, 600)
-            print(f"{q['id']} provider {row['failure_reason']}, waiting {wait}s", flush=True)
+            wait = min(30 * 2 ** retries, 900)
+            reason = "verifier_error" if verifier_error else row["failure_reason"]
+            print(f"{q['id']} provider {reason}, waiting {wait}s", flush=True)
             await asyncio.sleep(wait)
+            retries += 1
+        row["verifier_error"] = False
         record = {"id": q["id"], "set": args.set, "pipeline": args.pipeline, "model": args.model,
                   "verifier_model": args.verifier_model if args.pipeline == "P1" else None,
                   "retrieval": args.retrieval, "articles": numbers, "gold_articles": q["articles"],

@@ -102,22 +102,34 @@ def call(client: httpx.Client, key: str, model: str, user: str) -> dict:
         payload["reasoning_effort"] = "none"
     if model.startswith("openai/gpt-oss"):
         payload["reasoning_effort"] = "medium"
-    for attempt in range(10):
-        response = client.post("https://api.groq.com/openai/v1/chat/completions",
-                               headers={"Authorization": f"Bearer {key}"}, json=payload)
+    attempt = 0
+    while True:  # retry until a valid JSON verdict; rate limits and the daily cap just wait
+        attempt += 1
+        try:
+            response = client.post("https://api.groq.com/openai/v1/chat/completions",
+                                   headers={"Authorization": f"Bearer {key}"}, json=payload)
+        except httpx.HTTPError as exc:
+            wait = min(15 * 2 ** min(attempt, 6), 900)
+            print(f"  judge {type(exc).__name__}, waiting {wait}s", flush=True)
+            time.sleep(wait)
+            continue
         if response.status_code == 429 or response.status_code >= 500:
-            wait = float(response.headers.get("retry-after") or min(15 * 2 ** attempt, 600))
-            print(f"  judge {response.status_code}, waiting {wait:.0f}s", flush=True)
+            wait = float(response.headers.get("retry-after") or min(15 * 2 ** min(attempt, 6), 900))
+            print(f"  judge {response.status_code}, waiting {min(wait, 900):.0f}s", flush=True)
             time.sleep(min(wait, 900))
+            continue
+        if response.status_code == 400 and "json" in response.text.lower():
+            payload["temperature"] = 0.2  # Groq rejected malformed JSON output: resample
+            print("  judge invalid JSON (400), resampling", flush=True)
             continue
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
         try:
             return json.loads(content)
         except ValueError:
-            payload["temperature"] = 0.2  # resample once on broken JSON
+            payload["temperature"] = 0.2  # resample on broken JSON
+            print("  judge invalid JSON, resampling", flush=True)
             continue
-    raise RuntimeError("judge failed after retries")
 
 
 def main() -> None:

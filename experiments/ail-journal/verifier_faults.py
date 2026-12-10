@@ -136,7 +136,15 @@ async def main() -> None:
         if c["case"] in done:
             continue
         blocks = blocks_of(c["answer"])
-        result = await verify_blocks(blocks, c["sources"])
+        retries = 0
+        while True:  # a verifier error is not a measurement: wait and retry
+            result = await verify_blocks(blocks, c["sources"])
+            if not result.error:
+                break
+            wait = min(30 * 2 ** retries, 900)
+            print(f"{c['case']} verifier error {result.error[:80]}, waiting {wait}s", flush=True)
+            await asyncio.sleep(wait)
+            retries += 1
         record = {"case": c["case"], "fault": c["fault"], "article": c["article"],
                   "n_blocks": len(blocks), "error": result.error,
                   "verdicts": [{"block": v.block, "verdict": v.verdict, "problem": v.problem}
