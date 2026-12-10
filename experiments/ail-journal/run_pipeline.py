@@ -78,6 +78,29 @@ def configure(pipeline: str, model: str, verifier_model: str) -> None:
         raise SystemExit(f"unknown pipeline {pipeline}")
 
 
+def configure_local_generator(base_url: str, local_model: str) -> None:
+    """Generator on a self-hosted OpenAI-compatible server (e.g. Ollama); verifier stays on Groq."""
+    os.environ["LLM_PROVIDER"] = "local"
+    os.environ["LOCAL_LLM_BASE_URL"] = base_url
+    os.environ["LOCAL_LLM_MODEL"] = local_model
+    os.environ["LOCAL_LLM_MODELS"] = local_model
+    os.environ["LOCAL_LLM_TIMEOUT_SECONDS"] = "600"
+    os.environ["LOCAL_LLM_STRICT_SCHEMA"] = "true"
+    # Same reasoning effort the Groq generator uses (the code default).
+    os.environ["LOCAL_LLM_REASONING_EFFORT"] = os.environ.get("GROQ_REASONING_EFFORT", "low")
+
+
+def pin_verifier_to_groq(verifier_model: str) -> None:
+    """The claim verifier normally reuses the primary profile; with a local generator it
+    must still call Groq, so give it its own Groq profile with only the verifier model."""
+    from dataclasses import replace
+    from app.config import get_settings
+    from app.services import claim_verifier, llm
+    profile = replace(llm._groq_profile(get_settings()), models=(verifier_model,))
+    provider = llm.OpenAICompatibleProvider(profile)
+    claim_verifier._verifier_provider = lambda: provider
+
+
 def article_sources() -> dict[int, dict]:
     """One source per article, chunks merged as the production expansion does."""
     from app.services.documents import parse_file
@@ -164,12 +187,22 @@ async def main() -> None:
     parser.add_argument("--out")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--pause", type=float, default=1.0, help="seconds between questions")
+    parser.add_argument("--generator-base-url", default="",
+                        help="self-hosted OpenAI-compatible endpoint for the generator, "
+                             "e.g. http://localhost:11434/v1 (Ollama); verifier stays on Groq")
+    parser.add_argument("--generator-local-model", default="gpt-oss:20b",
+                        help="model name on the self-hosted server")
     args = parser.parse_args()
 
     load_key(args.key_file)
     configure(args.pipeline, args.model, args.verifier_model)
+    host = "local-ollama" if args.generator_base_url else "groq"
+    if args.generator_base_url:
+        configure_local_generator(args.generator_base_url, args.generator_local_model)
     sys.path.insert(0, os.getcwd())
     from app.services import ai_agent
+    if args.generator_base_url:
+        pin_verifier_to_groq(args.verifier_model)
     if args.pipeline == "P0":
         # The deployed validator (main before the journal study), as the system ran.
         sys.path.insert(0, str(HERE))
@@ -183,7 +216,8 @@ async def main() -> None:
     articles = article_sources()
     retriever = DenseRetriever(articles) if args.retrieval == "dense" else None
     slug = args.model.split("/")[-1]
-    out = Path(args.out or HERE / "results" / f"{args.set}_{args.pipeline}_{slug}_{args.retrieval}.jsonl")
+    suffix = "_local" if args.generator_base_url else ""  # never mix hosts within a file
+    out = Path(args.out or HERE / "results" / f"{args.set}_{args.pipeline}_{slug}_{args.retrieval}{suffix}.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if out.exists():
@@ -209,6 +243,7 @@ async def main() -> None:
             await asyncio.sleep(wait)
             retries += 1
         row["verifier_error"] = False
+        row["generator_host"] = host
         record = {"id": q["id"], "set": args.set, "pipeline": args.pipeline, "model": args.model,
                   "verifier_model": args.verifier_model if args.pipeline == "P1" else None,
                   "retrieval": args.retrieval, "articles": numbers, "gold_articles": q["articles"],
