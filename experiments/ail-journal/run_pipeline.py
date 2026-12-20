@@ -39,6 +39,25 @@ REPO = HERE.parents[1]
 DOCX = REPO / "legal-corpus" / "raqobat-togrisida-orq-850.docx"
 DOC_NAME = "Raqobat to‘g‘risida (O‘RQ-850)"
 PROVIDER_FAILURES = {"rate_limited", "timeout", "provider_unavailable"}
+SHORT_COOLDOWN = 120  # seconds; a 429 asking for at most this long is a per-minute limit
+_COOLDOWN = {"until": 0.0}
+
+
+def track_cooldowns() -> None:
+    """Remember the latest provider-requested cooldown (Groq retry-after) so the retry loop
+    can wait exactly that long after a short per-minute 429 instead of backing off for minutes.
+    Only waiting changes; requests, prompts and recorded rows are untouched."""
+    from app.services import llm
+    if getattr(llm.OpenAICompatibleProvider._cool_down, "_tracked", False):
+        return
+    original = llm.OpenAICompatibleProvider._cool_down
+
+    def cool_down(self, model, seconds):
+        _COOLDOWN["until"] = max(_COOLDOWN["until"], time.monotonic() + max(seconds, 1))
+        return original(self, model, seconds)
+
+    cool_down._tracked = True
+    llm.OpenAICompatibleProvider._cool_down = cool_down
 
 
 def load_key(path: str | None) -> None:
@@ -201,6 +220,7 @@ async def main() -> None:
         configure_local_generator(args.generator_base_url, args.generator_local_model)
     sys.path.insert(0, os.getcwd())
     from app.services import ai_agent
+    track_cooldowns()
     if args.generator_base_url:
         pin_verifier_to_groq(args.verifier_model)
     if args.pipeline == "P0":
@@ -228,16 +248,22 @@ async def main() -> None:
             continue
         numbers = retriever.top(q["question"], args.k) if retriever else list(q["articles"])
         sources = [dict(articles[n], citation_number=i) for i, n in enumerate(numbers, 1)]
-        retries, row = 0, None
+        retries, backoff, row = 0, 0, None
         # Retry until a real measurement: a provider failure, or (P1) a verifier error
         # that made the pipeline fail open, is never recorded. Waits cover the daily cap.
         while True:
+            _COOLDOWN["until"] = 0.0
             row = await run_one(q, sources, args.pipeline)
             verifier_error = args.pipeline == "P1" and any(
                 (t.get("verifier") or {}).get("error") for t in row["trace"] or [])
             if row["failure_reason"] not in PROVIDER_FAILURES and not verifier_error:
                 break
-            wait = min(30 * 2 ** retries, 900)
+            asked = _COOLDOWN["until"] - time.monotonic()
+            if 0 < asked <= SHORT_COOLDOWN:
+                wait = round(asked) + 5  # short per-minute 429: wait what the provider asked
+            else:
+                wait = min(30 * 2 ** backoff, 900)  # provider errors and long daily-limit waits
+                backoff += 1
             reason = "verifier_error" if verifier_error else row["failure_reason"]
             print(f"{q['id']} provider {reason}, waiting {wait}s", flush=True)
             await asyncio.sleep(wait)
